@@ -213,7 +213,7 @@ def source_line(n):
     url = n["source"].get("url")
     if not url:
         return ""
-    word = {"mlit-list": "国土交通省 告示・通達一覧", "mlit-updates": "国土交通省 告示の制定・改正について", "kanpo": "官報"}.get(
+    word = {"mlit-list": "国土交通省 告示・通達一覧", "mlit-updates": "国土交通省 告示の制定・改正について"}.get(
         n["source"]["name"], "原本"
     )
     return f'<a href="{esc(url)}" target="_blank" rel="noopener">{word}の原本を見る</a>'

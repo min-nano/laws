@@ -2,15 +2,16 @@
 
 ## GitHub Pages と独自ドメイン
 
-1. Settings → Pages → Build and deployment の Source を **GitHub Actions** にします。
-2. `min-nano.support` の DNS に、次のレコードを足します。
+1. Settings → General → Default branch を `main` にします。毎日の更新は、既定のブランチにあるワークフローだけが動きます。
+2. Settings → Pages → Build and deployment の Source を **GitHub Actions** にします。
+3. `min-nano.support` の DNS に、次のレコードを足します。
 
    | 種類 | 名前 | 値 |
    | --- | --- | --- |
    | CNAME | `laws` | `min-nano.github.io` |
 
-3. Settings → Pages → Custom domain に `laws.min-nano.support` を入れます。証明書ができたら Enforce HTTPS を有効にします。
-4. Actions → Update and deploy → Run workflow で、最初の更新と公開を行います。
+4. Settings → Pages → Custom domain に `laws.min-nano.support` を入れます。証明書ができたら Enforce HTTPS を有効にします。
+5. この変更を `main` に入れた後、Actions → Update and deploy → Run workflow で、最初の更新と公開を行います。
 
 更新のワークフローは `main` に直接 push します。`main` を保護するときは、GitHub Actions からの push を通してください。
 
