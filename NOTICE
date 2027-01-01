@@ -1,0 +1,12 @@
+laws
+Copyright 2027 min-nano
+
+Apache License 2.0 の対象は、このリポジトリのプログラム・設定・文書です。
+
+data/ にある法令・告示・通達の本文は、著作権法第13条により著作権の目的とならないもので、
+Apache License 2.0 の対象ではありません。次の情報を加工して作成しています。
+
+- e-Gov 法令検索（デジタル庁） https://laws.e-gov.go.jp/
+- 国土交通省ウェブサイト「告示・通達一覧」 https://www.mlit.go.jp/notice/index.html
+- 国土交通省ウェブサイト「建築基準法等に基づく告示の制定・改正について」
+  https://www.mlit.go.jp/jutakukentiku/build/jutakukentiku_house_tk_000096.html
