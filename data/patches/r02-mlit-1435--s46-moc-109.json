@@ -1,0 +1,8 @@
+{
+ "amend": "r02-mlit-1435",
+ "target": "s46-moc-109",
+ "base": "924d0ed0b666",
+ "method": null,
+ "ops": [],
+ "reason": "削る段落が本文に見つからない: 一・二　（略）"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "r06-mlit-1237",
+ "kind": "告示",
+ "title": "確認審査等に関する指針等の一部を改正する告示",
+ "number": "令和六年国土交通省告示第千二百三十七号",
+ "date": "2024-10-25",
+ "enforced": "2024-11-01",
+ "enforced_note": "令和6年10月25日公布、令和6年11月1日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001769706.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001769706.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [],
+ "amends": [
+  "h19-mlit-835",
+  "h19-mlit-885",
+  "h25-mlit-1064",
+  "h27-mlit-247",
+  "h27-mlit-248",
+  "r06-mlit-973"
+ ],
+ "blocks": []
+}

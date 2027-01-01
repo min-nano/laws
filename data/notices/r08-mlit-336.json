@@ -1,0 +1,32 @@
+{
+ "id": "r08-mlit-336",
+ "kind": "告示",
+ "title": "木材の基準強度Fc、Ft、Fb及びFsを定める件及び特殊な許容応力度及び特殊な材料強度を定める件の一部を改正する告示",
+ "number": "令和八年国土交通省告示第三百三十六号",
+ "date": "2026-03-03",
+ "enforced": "2026-05-29",
+ "enforced_note": "令和8年3月3日公布・令和8年5月29日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001984784.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001984784.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001985320.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [],
+ "amends": [
+  "h12-moc-1452",
+  "h13-mlit-1024"
+ ],
+ "blocks": []
+}

@@ -1,0 +1,31 @@
+{
+ "id": "r08-mlit-438",
+ "kind": "告示",
+ "title": "確認審査等に関する指針の一部を改正する告示",
+ "number": "令和八年国土交通省告示第四百三十八号",
+ "date": "2026-03-31",
+ "enforced": null,
+ "enforced_note": "令和8年3月31日公布",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001994382.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001994382.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001994387.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [],
+ "amends": [
+  "h19-mlit-835"
+ ],
+ "blocks": []
+}

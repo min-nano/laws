@@ -1,0 +1,8 @@
+{
+ "amend": "r01-mlit-203",
+ "target": "h13-mlit-1641",
+ "base": "b5a78c11f263",
+ "method": null,
+ "ops": [],
+ "reason": "段落の順序が本文と合わない"
+}

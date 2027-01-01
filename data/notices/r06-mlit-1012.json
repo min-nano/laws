@@ -1,0 +1,35 @@
+{
+ "id": "r06-mlit-1012",
+ "kind": "告示",
+ "title": "建築物の耐震診断及び耐震改修の促進を図るための基本的な方針及び建築基準法施行令第八十一条第二項第一号イに規定する国土交通大臣が定める基準に従った構造計算により枠組壁工法又は木質プレハブ工法を用いた建築物又は建築物の構造部分の安全性を確かめた場合の構造計算書を定める件の一部を改正する告示",
+ "number": "令和六年国土交通省告示第千十二号",
+ "date": "2024-07-10",
+ "enforced": "2025-04-01",
+ "enforced_note": "令和6年7月10日公布、令和7年4月1日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001754983.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001754983.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001769784.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [
+  4,
+  5
+ ],
+ "amends": [
+  "h18-mlit-184",
+  "h19-mlit-826"
+ ],
+ "blocks": []
+}

@@ -1,0 +1,32 @@
+{
+ "id": "r01-mlit-18",
+ "kind": "告示",
+ "title": "現場打コンクリートの型わく及び支柱の取り外しに関する基準及び建築物の基礎、主要構造部等に使用する建築材料並びにこれらの建築材料が適合すべき日本工業規格又は日本農林規格及び品質に関する技術的基準を定める件の一部を改正する告示",
+ "number": "令和元年国土交通省告示第十八号",
+ "date": "2019-05-16",
+ "enforced": "2019-05-20",
+ "enforced_note": "令和元年5月16日公布、令和元年5月20日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/common/001289206.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/common/001289206.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/common/001289207.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [],
+ "amends": [
+  "s46-moc-110",
+  "h12-moc-1446"
+ ],
+ "blocks": []
+}

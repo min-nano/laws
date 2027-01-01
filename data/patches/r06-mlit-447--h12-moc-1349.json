@@ -1,0 +1,8 @@
+{
+ "amend": "r06-mlit-447",
+ "target": "h12-moc-1349",
+ "base": "1316fe847480",
+ "method": null,
+ "ops": [],
+ "reason": "新旧対照表に表・図・囲みが含まれる"
+}

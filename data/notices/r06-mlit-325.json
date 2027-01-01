@@ -1,0 +1,30 @@
+{
+ "id": "r06-mlit-325",
+ "kind": "告示",
+ "title": "平成26年国土交通省告示第417号の一部を改正する件",
+ "number": "令和六年国土交通省告示第三百二十五号",
+ "date": "2024-03-30",
+ "enforced": "2024-04-01",
+ "enforced_note": "令和6年3月30日公布、令和6年4月1日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001905153.pdf",
+  "label": "案文"
+ },
+ "docs": [
+  {
+   "label": "案文",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001905153.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [
+  3,
+  4
+ ],
+ "amends": [
+  "h26-mlit-417"
+ ],
+ "blocks": []
+}

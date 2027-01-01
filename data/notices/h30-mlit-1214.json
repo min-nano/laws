@@ -1,0 +1,36 @@
+{
+ "id": "h30-mlit-1214",
+ "kind": "告示",
+ "title": "建築設備（昇降機を除く。）の定期検査報告における検査及び定期点検における点検の項目、事項、方法及び結果の判定基準並びに検査結果表を定める件の一部を改正する件",
+ "number": "平成三十年国土交通省告示第千二百十四号",
+ "date": "2018-10-29",
+ "enforced": "2019-01-29",
+ "enforced_note": "平成30年10月29日公布、平成31年1月29日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/common/001258953.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/common/001258953.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [
+  6,
+  13,
+  14,
+  15,
+  16,
+  19,
+  21,
+  41
+ ],
+ "amends": [
+  "h20-mlit-285"
+ ],
+ "blocks": []
+}

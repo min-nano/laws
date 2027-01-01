@@ -1,0 +1,8 @@
+{
+ "amend": "r08-joint-2",
+ "target": "h30-joint-1",
+ "base": "33dd095fe65a",
+ "method": null,
+ "ops": [],
+ "reason": "新旧対照表の中に、この告示の部分が見つからない"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "r06-mlit-56",
+ "kind": "告示",
+ "title": "用途が特殊なエレベーター及び当該エレベーターのかごの積載荷重を定める件及びエレベーターの制御器の構造方法を定める件の一部を改正する告示",
+ "number": "令和六年国土交通省告示第五十六号",
+ "date": "2024-01-31",
+ "enforced": "2024-01-31",
+ "enforced_note": "令和6年1月31日公布・施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001723179.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001723179.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001723187.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [],
+ "amends": [
+  "h12-moc-1415",
+  "h12-moc-1429"
+ ],
+ "blocks": []
+}

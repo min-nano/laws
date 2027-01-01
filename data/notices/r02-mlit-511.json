@@ -1,0 +1,60 @@
+{
+ "id": "r02-mlit-511",
+ "kind": "告示",
+ "title": "全館避難安全検証法に関する算出方法等を定める件の全部を改正する告示",
+ "number": "令和二年国土交通省告示第五百十一号",
+ "date": "2020-04-01",
+ "enforced": "2020-04-01",
+ "enforced_note": "令和2年4月1日公布・施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/common/001339932.pdf",
+  "label": "条文"
+ },
+ "docs": [
+  {
+   "label": "条文",
+   "url": "https://www.mlit.go.jp/common/001339932.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/common/001339938.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29
+ ],
+ "amends": [
+  "h12-moc-1442"
+ ],
+ "blocks": []
+}

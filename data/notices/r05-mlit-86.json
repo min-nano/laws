@@ -1,0 +1,27 @@
+{
+ "id": "r05-mlit-86",
+ "kind": "告示",
+ "title": "照明設備の設置、有効な採光方法の確保その他これらに準ずる措置の基準等を定める件の一部を改正する件",
+ "number": "令和五年国土交通省告示第八十六号",
+ "date": "2023-02-07",
+ "enforced": "2023-04-01",
+ "enforced_note": "令和5年2月7日公布、令和5年4月1日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001586996.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001586996.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [],
+ "amends": [
+  "s55-moc-1800"
+ ],
+ "blocks": []
+}

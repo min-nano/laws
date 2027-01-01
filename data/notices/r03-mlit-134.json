@@ -1,0 +1,28 @@
+{
+ "id": "r03-mlit-134",
+ "kind": "告示",
+ "title": "平成17年国土交通省告示第359号及び平成26年国土交通省告示第1203号の一部を改正する件",
+ "number": "令和三年国土交通省告示第百三十四号",
+ "date": "2021-02-26",
+ "enforced": "2021-02-26",
+ "enforced_note": "令和3年2月26日公布・施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001598630.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001598630.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [],
+ "amends": [
+  "h17-mlit-359",
+  "h26-mlit-1203"
+ ],
+ "blocks": []
+}

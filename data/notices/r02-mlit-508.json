@@ -1,0 +1,82 @@
+{
+ "id": "r02-mlit-508",
+ "kind": "告示",
+ "title": "防火区画に用いる防火設備等の構造方法を定める件等の一部を改正する告示",
+ "number": "令和二年国土交通省告示第五百八号",
+ "date": "2020-04-01",
+ "enforced": "2020-04-01",
+ "enforced_note": "令和2年4月1日公布・施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001381075.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001381075.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/common/001339938.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [
+  58,
+  59,
+  62,
+  63,
+  70,
+  74,
+  88,
+  89,
+  90,
+  91,
+  95,
+  96,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108
+ ],
+ "amends": [
+  "s48-moc-2563",
+  "s48-moc-2564",
+  "s48-moc-2565",
+  "s49-moc-1579",
+  "s62-moc-1900",
+  "h05-moc-1426",
+  "h12-moc-1376",
+  "h12-moc-1377",
+  "h12-moc-1412",
+  "h12-moc-1422",
+  "h12-moc-1436",
+  "h12-moc-1437",
+  "h12-moc-1444",
+  "h19-mlit-885",
+  "h20-mlit-282",
+  "h20-mlit-283",
+  "h20-mlit-285",
+  "h26-mlit-860",
+  "h27-mlit-247",
+  "h27-mlit-250",
+  "h27-mlit-255",
+  "h28-mlit-694",
+  "h28-mlit-695",
+  "h28-mlit-723",
+  "h29-mlit-1109",
+  "r01-mlit-193",
+  "r01-mlit-194",
+  "r01-mlit-197",
+  "r02-mlit-198"
+ ],
+ "blocks": []
+}

@@ -1,0 +1,36 @@
+{
+ "id": "h30-mlit-474",
+ "kind": "告示",
+ "title": "照明設備の設置、有効な採光方法の確保その他これらに準ずる措置の基準等を定める件及び建築物の開口部で採光に有効な部分の面積の算定方法で別に定めるものを定める件の一部を改正する件",
+ "number": "平成三十年国土交通省告示第四百七十四号",
+ "date": "2018-03-22",
+ "enforced": "2018-03-22",
+ "enforced_note": "平成30年3月22日公布・施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/common/001227029.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "概要",
+   "url": "https://www.mlit.go.jp/common/001227064.pdf"
+  },
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/common/001227029.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/common/001227030.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [],
+ "amends": [
+  "s55-moc-1800",
+  "h15-mlit-303"
+ ],
+ "blocks": []
+}

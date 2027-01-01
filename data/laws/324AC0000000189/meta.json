@@ -1,0 +1,72 @@
+{
+ "id": "324AC0000000189",
+ "title": "屋外広告物法",
+ "law_num": "昭和二十四年法律第百八十九号",
+ "abbrev": "広告法",
+ "updated": "2025-06-01T04:34:03+09:00",
+ "revision_id": "324AC0000000189_20250601_504AC0000000068",
+ "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+ "amended_by_num": "令和四年法律第六十八号",
+ "promulgated": "2022-06-17",
+ "enforced": "2025-06-01",
+ "comment": null,
+ "upcoming": [],
+ "history": [
+  {
+   "revision_id": "324AC0000000189_20250601_504AC0000000068",
+   "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+   "amended_by_num": "令和四年法律第六十八号",
+   "promulgated": "2022-06-17",
+   "enforced": "2025-06-01",
+   "comment": null
+  },
+  {
+   "revision_id": "324AC0000000189_20220617_504AC0000000068",
+   "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+   "amended_by_num": "令和四年法律第六十八号",
+   "promulgated": "2022-06-17",
+   "enforced": "2022-06-17",
+   "comment": null
+  },
+  {
+   "revision_id": "324AC0000000189_20200907_502AC0000000043",
+   "amended_by": "都市再生特別措置法等の一部を改正する法律",
+   "amended_by_num": "令和二年法律第四十三号",
+   "promulgated": "2020-06-10",
+   "enforced": "2020-09-07",
+   "comment": null
+  },
+  {
+   "revision_id": "324AC0000000189_20190401_430AC0000000033",
+   "amended_by": "不正競争防止法等の一部を改正する法律",
+   "amended_by_num": "平成三十年法律第三十三号",
+   "promulgated": "2018-05-30",
+   "enforced": "2019-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "324AC0000000189_20180401_429AC0000000026",
+   "amended_by": "都市緑地法等の一部を改正する法律",
+   "amended_by_num": "平成二十九年法律第二十六号",
+   "promulgated": "2017-05-12",
+   "enforced": "2018-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "324AC0000000189_20170512_429AC0000000026",
+   "amended_by": "都市緑地法等の一部を改正する法律",
+   "amended_by_num": "平成二十九年法律第二十六号",
+   "promulgated": "2017-05-12",
+   "enforced": "2017-05-12",
+   "comment": null
+  },
+  {
+   "revision_id": "324AC0000000189_20120401_423AC0000000061",
+   "amended_by": null,
+   "amended_by_num": "平成二十三年法律第六十一号",
+   "promulgated": "2011-06-03",
+   "enforced": "2012-04-01",
+   "comment": null
+  }
+ ]
+}

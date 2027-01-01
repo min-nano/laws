@@ -1,0 +1,8 @@
+{
+ "amend": "r06-mlit-273",
+ "target": "h20-mlit-282",
+ "base": "bbd5bc67a51d",
+ "method": null,
+ "ops": [],
+ "reason": "新旧対照表の中に、この告示の部分が見つからない"
+}

@@ -1,0 +1,145 @@
+{
+ "id": "418AC0000000091",
+ "title": "高齢者、障害者等の移動等の円滑化の促進に関する法律",
+ "law_num": "平成十八年法律第九十一号",
+ "abbrev": "バリアフリー法",
+ "updated": "2025-04-02T08:08:23+09:00",
+ "revision_id": "418AC0000000091_20250401_505AC0000000024",
+ "amended_by": "海上運送法等の一部を改正する法律",
+ "amended_by_num": "令和五年法律第二十四号",
+ "promulgated": "2023-05-12",
+ "enforced": "2025-04-01",
+ "comment": null,
+ "upcoming": [
+  {
+   "revision_id": "418AC0000000091_20270526_508AC0000000023",
+   "amended_by": "都市再生特別措置法等の一部を改正する法律",
+   "amended_by_num": "令和八年法律第二十三号",
+   "promulgated": "2026-05-27",
+   "enforced": "2027-05-26",
+   "comment": "公布の日から起算して一年を超えない範囲内において政令で定める日"
+  }
+ ],
+ "history": [
+  {
+   "revision_id": "418AC0000000091_20250401_505AC0000000024",
+   "amended_by": "海上運送法等の一部を改正する法律",
+   "amended_by_num": "令和五年法律第二十四号",
+   "promulgated": "2023-05-12",
+   "enforced": "2025-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20241101_506AC0000000053",
+   "amended_by": "地域の自主性及び自立性を高めるための改革の推進を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和六年法律第五十三号",
+   "promulgated": "2024-06-19",
+   "enforced": "2024-11-01",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20240401_505AC0000000058",
+   "amended_by": "地域の自主性及び自立性を高めるための改革の推進を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和五年法律第五十八号",
+   "promulgated": "2023-06-16",
+   "enforced": "2024-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20230401_504AC0000000069",
+   "amended_by": "脱炭素社会の実現に資するための建築物のエネルギー消費性能の向上に関する法律等の一部を改正する法律",
+   "amended_by_num": "令和四年法律第六十九号",
+   "promulgated": "2022-06-17",
+   "enforced": "2023-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20210401_502AC0000000028",
+   "amended_by": "高齢者、障害者等の移動等の円滑化の促進に関する法律の一部を改正する法律",
+   "amended_by_num": "令和二年法律第二十八号",
+   "promulgated": "2020-05-20",
+   "enforced": "2021-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20201201_502AC0000000042",
+   "amended_by": "道路交通法の一部を改正する法律",
+   "amended_by_num": "令和二年法律第四十二号",
+   "promulgated": "2020-06-10",
+   "enforced": "2020-12-01",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20201127_502AC0000000036",
+   "amended_by": "持続可能な運送サービスの提供の確保に資する取組を推進するための地域公共交通の活性化及び再生に関する法律等の一部を改正する法律",
+   "amended_by_num": "令和二年法律第三十六号",
+   "promulgated": "2020-06-03",
+   "enforced": "2020-11-27",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20201125_502AC0000000031",
+   "amended_by": "道路法等の一部を改正する法律",
+   "amended_by_num": "令和二年法律第三十一号",
+   "promulgated": "2020-05-27",
+   "enforced": "2020-11-25",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20200619_502AC0000000028",
+   "amended_by": "高齢者、障害者等の移動等の円滑化の促進に関する法律の一部を改正する法律",
+   "amended_by_num": "令和二年法律第二十八号",
+   "promulgated": "2020-05-20",
+   "enforced": "2020-06-19",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20190625_430AC0000000067",
+   "amended_by": "建築基準法の一部を改正する法律",
+   "amended_by_num": "平成三十年法律第六十七号",
+   "promulgated": "2018-06-27",
+   "enforced": "2019-06-25",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20190401_430AC0000000032",
+   "amended_by": "高齢者、障害者等の移動等の円滑化の促進に関する法律の一部を改正する法律",
+   "amended_by_num": "平成三十年法律第三十二号",
+   "promulgated": "2018-05-25",
+   "enforced": "2019-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20181101_430AC0000000032",
+   "amended_by": "高齢者、障害者等の移動等の円滑化の促進に関する法律の一部を改正する法律",
+   "amended_by_num": "平成三十年法律第三十二号",
+   "promulgated": "2018-05-25",
+   "enforced": "2018-11-01",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20180925_430AC0000000067",
+   "amended_by": "建築基準法の一部を改正する法律",
+   "amended_by_num": "平成三十年法律第六十七号",
+   "promulgated": "2018-06-27",
+   "enforced": "2018-09-25",
+   "comment": null
+  },
+  {
+   "revision_id": "418AC0000000091_20170615_429AC0000000026",
+   "amended_by": "都市緑地法等の一部を改正する法律",
+   "amended_by_num": "平成二十九年法律第二十六号",
+   "promulgated": "2017-05-12",
+   "enforced": "2017-06-15",
+   "comment": ""
+  },
+  {
+   "revision_id": "418AC0000000091_20160401_426AC0000000069",
+   "amended_by": "行政不服審査法の施行に伴う関係法律の整備等に関する法律",
+   "amended_by_num": "平成二十六年法律第六十九号",
+   "promulgated": "2014-06-13",
+   "enforced": "2016-04-01",
+   "comment": ""
+  }
+ ]
+}

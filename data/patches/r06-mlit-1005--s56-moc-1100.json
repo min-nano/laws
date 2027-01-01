@@ -1,0 +1,8 @@
+{
+ "amend": "r06-mlit-1005",
+ "target": "s56-moc-1100",
+ "base": "526f7c0f73e6",
+ "method": null,
+ "ops": [],
+ "reason": "新旧対照表の中に、この告示の部分が見つからない"
+}

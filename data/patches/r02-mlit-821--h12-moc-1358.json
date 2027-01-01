@@ -1,0 +1,8 @@
+{
+ "amend": "r02-mlit-821",
+ "target": "h12-moc-1358",
+ "base": "d08b9d515d9e",
+ "method": null,
+ "ops": [],
+ "reason": "新旧対照表の中に、この告示の部分が見つからない"
+}

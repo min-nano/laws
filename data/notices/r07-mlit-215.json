@@ -1,0 +1,54 @@
+{
+ "id": "r07-mlit-215",
+ "kind": "告示",
+ "title": "木造の建築物の軸組の構造方法及び設置の基準を定める件等の一部を改正する告示",
+ "number": "令和七年国土交通省告示第二百十五号",
+ "date": "2025-03-27",
+ "enforced": "2025-04-01",
+ "enforced_note": "令和7年3月27日公布、令和7年4月1日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001879919.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001881640.pdf"
+  },
+  {
+   "label": "事務連絡",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001966643.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [
+  2,
+  3,
+  4,
+  6,
+  26,
+  27,
+  28
+ ],
+ "amends": [
+  "s56-moc-1100",
+  "s62-moc-1899",
+  "h12-moc-1347",
+  "h12-moc-1389",
+  "h12-moc-1456",
+  "h12-moc-1457",
+  "h19-mlit-593",
+  "h19-mlit-835",
+  "h28-mlit-691",
+  "r01-mlit-194",
+  "r06-mlit-445",
+  "h14-mlit-463"
+ ],
+ "blocks": []
+}

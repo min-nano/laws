@@ -1,0 +1,45 @@
+{
+ "id": "h30-mlit-1324",
+ "kind": "告示",
+ "title": "特殊な許容応力度及び特殊な材料強度を定める件の一部を改正する件",
+ "number": "平成三十年国土交通省告示第千三百二十四号",
+ "date": "2018-12-12",
+ "enforced": "2019-03-12",
+ "enforced_note": "平成30年12月12日公布、平成31年3月12日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001381504.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "概要",
+   "url": "https://www.mlit.go.jp/common/001264969.pdf"
+  },
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001381504.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/common/001297120.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [
+  2,
+  4,
+  5,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14
+ ],
+ "amends": [
+  "h13-mlit-1024"
+ ],
+ "blocks": []
+}

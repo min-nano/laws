@@ -1,0 +1,8 @@
+{
+ "amend": "r05-mlit-229",
+ "target": "h28-mlit-691",
+ "base": "42c30a349e73",
+ "method": null,
+ "ops": [],
+ "reason": "改正前の段落が本文に見つからない: れもがロ"
+}

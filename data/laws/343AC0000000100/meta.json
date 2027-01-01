@@ -1,0 +1,192 @@
+{
+ "id": "343AC0000000100",
+ "title": "都市計画法",
+ "law_num": "昭和四十三年法律第百号",
+ "abbrev": "都計法",
+ "updated": "2026-11-24T13:39:15+09:00",
+ "revision_id": "343AC0000000100_20261124_508AC0000000023",
+ "amended_by": "都市再生特別措置法等の一部を改正する法律",
+ "amended_by_num": "令和八年法律第二十三号",
+ "promulgated": "2026-05-27",
+ "enforced": "2026-11-24",
+ "comment": null,
+ "upcoming": [],
+ "history": [
+  {
+   "revision_id": "343AC0000000100_20261124_508AC0000000023",
+   "amended_by": "都市再生特別措置法等の一部を改正する法律",
+   "amended_by_num": "令和八年法律第二十三号",
+   "promulgated": "2026-05-27",
+   "enforced": "2026-11-24",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20260527_508AC0000000023",
+   "amended_by": "都市再生特別措置法等の一部を改正する法律",
+   "amended_by_num": "令和八年法律第二十三号",
+   "promulgated": "2026-05-27",
+   "enforced": "2026-05-27",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20250604_507AC0000000051",
+   "amended_by": "災害対策基本法等の一部を改正する法律",
+   "amended_by_num": "令和七年法律第五十一号",
+   "promulgated": "2025-06-04",
+   "enforced": "2025-06-04",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20250601_504AC0000000068",
+   "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律　抄",
+   "amended_by_num": "令和四年法律第六十八号",
+   "promulgated": "2022-06-17",
+   "enforced": "2025-06-01",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20241108_506AC0000000040",
+   "amended_by": "都市緑地法等の一部を改正する法律",
+   "amended_by_num": "令和六年法律第四十号",
+   "promulgated": "2024-05-29",
+   "enforced": "2024-11-08",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20240529_506AC0000000040",
+   "amended_by": "都市緑地法等の一部を改正する法律",
+   "amended_by_num": "令和六年法律第四十号",
+   "promulgated": "2024-05-29",
+   "enforced": "2024-05-29",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20230526_504AC0000000055",
+   "amended_by": "宅地造成等規制法の一部を改正する法律",
+   "amended_by_num": "令和四年法律第五十五号",
+   "promulgated": "2022-05-27",
+   "enforced": "2023-05-26",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20221216_504AC0000000087",
+   "amended_by": "港湾法の一部を改正する法律",
+   "amended_by_num": "令和四年法律第八十七号",
+   "promulgated": "2022-11-18",
+   "enforced": "2022-12-16",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20220617_504AC0000000068",
+   "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+   "amended_by_num": "令和四年法律第六十八号",
+   "promulgated": "2022-06-17",
+   "enforced": "2022-06-17",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20220401_502AC0000000043",
+   "amended_by": "都市再生特別措置法等の一部を改正する法律",
+   "amended_by_num": "令和二年法律第四十三号",
+   "promulgated": "2020-06-10",
+   "enforced": "2022-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20211101_503AC0000000031",
+   "amended_by": "特定都市河川浸水被害対策法等の一部を改正する法律",
+   "amended_by_num": "令和三年法律第三十一号",
+   "promulgated": "2021-05-10",
+   "enforced": "2021-11-01",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20210715_503AC0000000031",
+   "amended_by": "特定都市河川浸水被害対策法等の一部を改正する法律",
+   "amended_by_num": "令和三年法律第三十一号",
+   "promulgated": "2021-05-10",
+   "enforced": "2021-07-15",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20210510_503AC0000000031",
+   "amended_by": "特定都市河川浸水被害対策法等の一部を改正する法律",
+   "amended_by_num": "令和三年法律第三十一号",
+   "promulgated": "2021-05-10",
+   "enforced": "2021-05-10",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20200907_502AC0000000043",
+   "amended_by": "都市再生特別措置法等の一部を改正する法律",
+   "amended_by_num": "令和二年法律第四十三号",
+   "promulgated": "2020-06-10",
+   "enforced": "2020-09-07",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20200610_502AC0000000041",
+   "amended_by": "地域の自主性及び自立性を高めるための改革の推進を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和二年法律第四十一号",
+   "promulgated": "2020-06-10",
+   "enforced": "2020-06-10",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20200401_429AC0000000045",
+   "amended_by": "民法の一部を改正する法律の施行に伴う関係法律の整備等に関する法律",
+   "amended_by_num": "平成二十九年法律第四十五号",
+   "promulgated": "2017-06-02",
+   "enforced": "2020-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20180715_430AC0000000022",
+   "amended_by": "都市再生特別措置法等の一部を改正する法律",
+   "amended_by_num": "平成三十年法律第二十二号",
+   "promulgated": "2018-04-25",
+   "enforced": "2018-07-15",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20180401_429AC0000000026",
+   "amended_by": "都市緑地法等の一部を改正する法律",
+   "amended_by_num": "平成二十九年法律第二十六号",
+   "promulgated": "2017-05-12",
+   "enforced": "2018-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20170615_429AC0000000026",
+   "amended_by": "都市緑地法等の一部を改正する法律",
+   "amended_by_num": "平成二十九年法律第二十六号",
+   "promulgated": "2017-05-12",
+   "enforced": "2017-06-15",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20170602_429AC0000000045",
+   "amended_by": "民法の一部を改正する法律の施行に伴う関係法律の整備等に関する法律",
+   "amended_by_num": "平成二十九年法律第四十五号",
+   "promulgated": "2017-06-02",
+   "enforced": "2017-06-02",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20170512_429AC0000000026",
+   "amended_by": "都市緑地法等の一部を改正する法律",
+   "amended_by_num": "平成二十九年法律第二十六号",
+   "promulgated": "2017-05-12",
+   "enforced": "2017-05-12",
+   "comment": null
+  },
+  {
+   "revision_id": "343AC0000000100_20160901_428AC0000000072",
+   "amended_by": "都市再生特別措置法等の一部を改正する法律",
+   "amended_by_num": "平成二十八年法律第七十二号",
+   "promulgated": "2016-06-07",
+   "enforced": "2016-09-01",
+   "comment": null
+  }
+ ]
+}

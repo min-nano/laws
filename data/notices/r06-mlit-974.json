@@ -1,0 +1,44 @@
+{
+ "id": "r06-mlit-974",
+ "kind": "告示",
+ "title": "建築物の定期調査報告における調査及び定期点検における点検の項目、方法及び結果の判定基準並びに調査結果表を定める件等の一部を改正する告示",
+ "number": "令和六年国土交通省告示第九百七十四号",
+ "date": "2024-06-28",
+ "enforced": "2025-07-01",
+ "enforced_note": "令和6年6月28日公布、令和7年7月1日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001753382.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001753382.pdf"
+  },
+  {
+   "label": "事務連絡",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001857710.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [
+  54,
+  55,
+  347,
+  371,
+  372,
+  373,
+  374
+ ],
+ "amends": [
+  "h20-mlit-282",
+  "h20-mlit-283",
+  "h20-mlit-284",
+  "h20-mlit-285",
+  "h28-mlit-240",
+  "h28-mlit-723"
+ ],
+ "blocks": []
+}

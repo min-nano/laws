@@ -1,0 +1,8 @@
+{
+ "amend": "r06-mlit-221",
+ "target": "r01-mlit-193",
+ "base": "2916b726d966",
+ "method": null,
+ "ops": [],
+ "reason": "段落の順序が本文と合わない"
+}

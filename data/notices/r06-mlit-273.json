@@ -1,0 +1,34 @@
+{
+ "id": "r06-mlit-273",
+ "kind": "告示",
+ "title": "耐火性能検証法に関する算出方法等を定める件等の一部を改正する告示",
+ "number": "令和六年国土交通省告示第二百七十三号",
+ "date": "2024-03-29",
+ "enforced": "2024-04-01",
+ "enforced_note": "令和6年3月29日公布、令和6年4月1日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001735090.pdf",
+  "label": "案文"
+ },
+ "docs": [
+  {
+   "label": "案文",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001735090.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001737753.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [],
+ "amends": [
+  "h12-moc-1433",
+  "h27-mlit-255",
+  "h20-mlit-282",
+  "h20-mlit-285"
+ ],
+ "blocks": []
+}

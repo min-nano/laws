@@ -1,0 +1,8 @@
+{
+ "amend": "r01-mlit-203",
+ "target": "h14-mlit-463",
+ "base": "06082cc6dd3b",
+ "method": null,
+ "ops": [],
+ "reason": "削る段落が本文に見つからない: 二・三　（略）"
+}

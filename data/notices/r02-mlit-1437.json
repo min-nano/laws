@@ -1,0 +1,33 @@
+{
+ "id": "r02-mlit-1437",
+ "kind": "告示",
+ "title": "Ｅの数値を算出する方法並びにＶ０及び風力係数の数値を定める件の一部を改正する件",
+ "number": "令和二年国土交通省告示第千四百三十七号",
+ "date": "2020-12-07",
+ "enforced": "2022-01-01",
+ "enforced_note": "令和2年12月7日公布、令和4年1月1日施行",
+ "org": "国土交通省",
+ "source": {
+  "name": "mlit-updates",
+  "url": "https://www.mlit.go.jp/common/001381085.pdf",
+  "label": "新旧対照表"
+ },
+ "docs": [
+  {
+   "label": "新旧対照表",
+   "url": "https://www.mlit.go.jp/common/001381085.pdf"
+  },
+  {
+   "label": "技術的助言",
+   "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001381100.pdf"
+  }
+ ],
+ "history": [],
+ "figure_pages": [
+  2
+ ],
+ "amends": [
+  "h12-moc-1454"
+ ],
+ "blocks": []
+}

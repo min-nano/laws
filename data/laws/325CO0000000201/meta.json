@@ -1,0 +1,57 @@
+{
+ "id": "325CO0000000201",
+ "title": "建築士法施行令",
+ "law_num": "昭和二十五年政令第二百一号",
+ "abbrev": null,
+ "updated": "2021-10-30T00:00:03+09:00",
+ "revision_id": "325CO0000000201_20210901_503CO0000000224",
+ "amended_by": "デジタル社会の形成を図るための関係法律の整備に関する法律の施行に伴う国土交通省関係政令の整備等に関する政令",
+ "amended_by_num": "令和三年政令第二百二十四号",
+ "promulgated": "2021-08-04",
+ "enforced": "2021-09-01",
+ "comment": null,
+ "upcoming": [
+  {
+   "revision_id": "325CO0000000201_20270401_508CO0000000324",
+   "amended_by": "建築士法施行令の一部を改正する政令",
+   "amended_by_num": "令和八年政令第三百二十四号",
+   "promulgated": "2026-10-09",
+   "enforced": "2027-04-01",
+   "comment": null
+  }
+ ],
+ "history": [
+  {
+   "revision_id": "325CO0000000201_20210901_503CO0000000224",
+   "amended_by": "デジタル社会の形成を図るための関係法律の整備に関する法律の施行に伴う国土交通省関係政令の整備等に関する政令",
+   "amended_by_num": "令和三年政令第二百二十四号",
+   "promulgated": "2021-08-04",
+   "enforced": "2021-09-01",
+   "comment": null
+  },
+  {
+   "revision_id": "325CO0000000201_20210826_503CO0000000182",
+   "amended_by": "建築士法施行令及び不動産の鑑定評価に関する法律施行令の一部を改正する政令",
+   "amended_by_num": "令和三年政令第百八十二号",
+   "promulgated": "2021-06-25",
+   "enforced": "2021-08-26",
+   "comment": null
+  },
+  {
+   "revision_id": "325CO0000000201_20200301_501CO0000000096",
+   "amended_by": "建築士法の一部を改正する法律の施行に伴う関係政令の整備に関する政令",
+   "amended_by_num": "令和元年政令第九十六号",
+   "promulgated": "2019-09-11",
+   "enforced": "2020-03-01",
+   "comment": null
+  },
+  {
+   "revision_id": "325CO0000000201_20150625_427CO0000000013",
+   "amended_by": null,
+   "amended_by_num": "平成二十七年政令第十三号",
+   "promulgated": "2015-01-21",
+   "enforced": "2015-06-25",
+   "comment": null
+  }
+ ]
+}

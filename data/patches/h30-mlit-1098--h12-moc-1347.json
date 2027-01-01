@@ -1,0 +1,8 @@
+{
+ "amend": "h30-mlit-1098",
+ "target": "h12-moc-1347",
+ "base": "35b7bb8d6035",
+ "method": null,
+ "ops": [],
+ "reason": "削る段落が本文に見つからない: 一～三　（略）"
+}
