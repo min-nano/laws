@@ -9,9 +9,8 @@ import sys
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from . import amend, compare, pdftext
+from . import amend
 from .amend import norm
-from .common import fetch
 
 SCRIPT = Path(__file__).with_name("llm.mjs")
 LIMIT = 90_000  # 1 回に渡す文字数の上限。超えるものは人に任せる。
@@ -67,15 +66,6 @@ PROMPT = """日本の告示の現在の本文に、一部改正告示を反映�
 <amendment>
 {amendment}
 </amendment>"""
-
-
-def source_text(record):
-    """改正告示の原本 →（対照表の並び, 全文）"""
-    if "sections" in record:
-        return record["sections"], "\n".join(record["text"]), []
-    data = fetch(record["source"]["url"])
-    blocks, figures = pdftext.extract(data, False)
-    return compare.sections(data), "\n".join(b["x"] for b in blocks), figures
 
 
 def numbered(blocks):
@@ -158,7 +148,7 @@ def ask(prompt):
 
 def fill(patch, record, notice, blocks):
     """patch に Claude の答えを入れる。頼めたら True。"""
-    sections, full, figures = source_text(record)
+    sections, full = record["sections"], "\n".join(record["text"])
     target = notice["id"]
     mine = [s for s in sections if s["target"] == target and s["before"]]
     if mine:

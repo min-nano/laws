@@ -13,9 +13,9 @@ from pathlib import Path
 import pdfplumber
 
 from . import consolidate, jp
-from .common import CONFIG, NOTICES, read_json, write_json
+from .common import CONFIG, NOTICES, PATCHES, official, read_json, write_json
 from .compare import Comparer, merge, rotate_edge
-from .fetch_notices import AMEND, amended_keys, keys_by_title, squeeze
+from .fetch_notices import AMEND, amended_keys, keys_by_title, squeeze, twin
 from .pdftext import Flow, find_tables, group_lines, join_upright, line_text, rotate, table_rows
 
 BULLET = "○〇◯"
@@ -293,17 +293,7 @@ def label_of(name):
 
 def same_title(record):
     """番号は違うが、同じ日の同じ題名の告示（国土交通省のページの番号が違っているとき）。"""
-    for path in NOTICES.glob(f"{record['id'].split('-')[0]}-*.json"):
-        old = read_json(path)
-        if old["id"] != record["id"] and old["date"] == record["date"] and key_title(old["title"]) == key_title(record["title"]):
-            return old
-    return None
-
-
-def key_title(title):
-    from .amend import norm
-
-    return norm(title)
+    return twin({p.stem: read_json(p) for p in NOTICES.glob(f"{record['id'].split('-')[0]}-*.json")}, record["date"], record["title"])
 
 
 def run(path, name):
@@ -316,16 +306,24 @@ def run(path, name):
             others += 1
             continue
         what = f"{record['number']}「{record['title']}」"
-        old = read_json(NOTICES / f"{record['id']}.json")
-        twin = None if old else same_title(record)
-        if old and old["source"]["name"] != "kanpo":
-            notes.append(f"- {what}: すでに収録しています。")
+        old = read_json(NOTICES / f"{record['id']}.json") or same_title(record)
+        if old and old["source"]["name"] == "manual":
+            notes.append(f"- {what}: 手で足したものがあるので、置き換えません。")
             continue
-        if twin:
-            notes.append(f"- {what}: 同じ日の同じ題名の告示を、{twin['number']}として収録しています。番号は官報が正しいので、`config/notices.json` の `renumber` に `\"{twin['id']}\": \"{record['id']}\"` を足してください。")
+        if old and old.get("history"):
+            # 官報にあるのは制定時の本文。改正を溶け込ませた本文を、古い本文で上書きしない。
+            notes.append(f"- {what}: 後の改正を含む本文を収録しているので、置き換えません。")
             continue
         text = "".join(record.get("text", [])) + "".join(b.get("x") or str(b.get("rows")) for b in record["blocks"])
         line = f"- {what}"
+        if old and not official(old):
+            line += f"（国土交通省のサイトから取り込んだ{'ものと置き換え' if old['number'] == record['number'] else old['number'] + 'と置き換え。番号は官報が正しい'}）"
+            # 技術的助言などへのリンクは引き継ぐ。告示の案文や対照表は、もう使わない。
+            record["docs"] = [d for d in old.get("docs", []) if re.search("助言|通知|事務連絡|概要", d["label"])]
+        if old:
+            # 置き換える前の内容から作った編集は使わない。
+            for path_ in [NOTICES / f"{old['id']}.json", *PATCHES.glob(f"{old['id']}--*.json")]:
+                path_.unlink(missing_ok=True)
         if "amends" in record:
             line += "（改正: " + ("、".join(record["amends"]) or "対象を特定できません") + "）"
         line += f"、{jp.wareki(record['enforced'])}施行" if record["enforced"] else "。**施行日を読み取れないので、公布日に施行したものとして扱います**"
@@ -336,9 +334,9 @@ def run(path, name):
         write_json(NOTICES / f"{record['id']}.json", record)
         added.append(line)
     out = [f"{label} を読みました。", ""]
-    out += ["### 追加した告示", "", *added] if added else ["新しく追加する告示はありませんでした。"]
+    out += ["### 反映した告示", "", *added] if added else ["反映する告示はありませんでした。"]
     if notes:
-        out += ["", "### 追加しなかった告示", "", *notes]
+        out += ["", "### 反映しなかった告示", "", *notes]
     if others:
         out += ["", f"ほかの告示 {others} 件は対象外です。"]
     if added:

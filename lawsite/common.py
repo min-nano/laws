@@ -13,6 +13,7 @@ DATA = ROOT / "data"
 LAWS = DATA / "laws"
 NOTICES = DATA / "notices"
 PATCHES = DATA / "patches"
+LEADS = DATA / "leads.json"
 
 USER_AGENT = "laws-site-updater/1.0 (+https://github.com/min-nano/laws)"
 
@@ -65,6 +66,11 @@ def write_text(path, text):
     tmp.write_text(text, "utf-8")
     os.replace(tmp, path)
     return True
+
+
+def official(record):
+    """官報か、人が明示的に足したものか。告示の本文と番号は、これだけを正とする。"""
+    return record["source"]["name"] in ("kanpo", "manual")
 
 
 def law_entries():

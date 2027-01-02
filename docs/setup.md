@@ -17,7 +17,7 @@
 
 ## Claude の認証（無くても動きます）
 
-設定しなければ、機械的に反映できない改正が「未反映」と表示されるだけです。方式は [min-nano/portal の自動レビュー](https://github.com/min-nano/portal/blob/main/docs/pr-review.md)と同じで、WIF を使い、API のクレジットが足りないときだけ OAuth トークンに切り替えます。
+官報から取り出した改正のうち、機械的に反映できないものだけに使います。設定しなければ、その改正が「未反映」と表示されるだけです。方式は [min-nano/portal の自動レビュー](https://github.com/min-nano/portal/blob/main/docs/pr-review.md)と同じで、WIF を使い、API のクレジットが足りないときだけ OAuth トークンに切り替えます。
 
 1. Claude Console の Workload identity で、portal と同じ issuer とサービスアカウントを使い、このリポジトリ用の federation rule を足します。portal の rule は portal の `pull_request` だけを通すので、共用できません。このリポジトリでは `main` で動くため、subject は `…:ref:refs/heads/main` で終わります。
 
@@ -34,4 +34,4 @@
 
    `ANTHROPIC_API_KEY` は置かないでください。WIF より優先されます。
 
-1 日に頼む件数の上限は 5 件です。Variable の `LLM_MAX` で変えられ、`0` にすると使いません。溜まっている未反映の改正をまとめて頼むときは、Run workflow の入力欄に件数を入れます。
+1 日に頼む件数の上限は 5 件です。Variable の `LLM_MAX` で変えられ、`0` にすると使いません。Run workflow の入力欄でも変えられます。

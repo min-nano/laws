@@ -1,7 +1,7 @@
 """施行日が来た改正告示を、手元の告示の本文に反映する。
 
 1. 新旧対照表から機械的に編集を作る（amend.build_ops）。
-2. 作れなかったものは、--llm を付けたときだけ Claude に頼む（llm.py）。答えは原本の文字と
+2. 作れなかったもののうち、官報から取り出した改正だけを、--llm を付けたときだけ Claude に頼む（llm.py）。答えは原本の文字と
    突き合わせ、確かめられたものだけ使う。
 結果は data/patches/ に残すので、同じ改正を二度処理しない。
 """
@@ -11,7 +11,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 
 from . import amend, compare, manual, pdftext
-from .common import NOTICES, fetch, read_json, write_json
+from .common import NOTICES, fetch, official, read_json, write_json
 
 
 def today():
@@ -64,9 +64,9 @@ def count_untried(date):
         notice = read_json(NOTICES / f"{target}.json")
         if not notice or "amends" in notice:
             continue
-        for s in amend.current(notice, items, date)[1]:
+        for a, s in zip(items, amend.current(notice, items, date)[1]):
             tried = read_json(amend.patch_path(s["id"], target), {}).get("tried_llm") and not s["stale"]
-            n += s["status"] == "pending" and not tried
+            n += official(a) and s["status"] == "pending" and not tried
     return n
 
 
@@ -91,7 +91,7 @@ def main(argv=None):
         todo = []
         for a, s in zip(items, states):
             patch = read_json(amend.patch_path(a["id"], target))
-            if s["status"] == "pending" and (args.retry or s["stale"] or args.llm and not patch.get("tried_llm")):
+            if s["status"] == "pending" and (args.retry or s["stale"] or args.llm and official(a) and not patch.get("tried_llm")):
                 todo.append(a["id"])
                 needed[a["id"]] = a
         if todo:
@@ -122,7 +122,7 @@ def main(argv=None):
                 patch.update(ops=[], method=None, reason=str(e))
                 if old.get("tried_llm") and old.get("base") == patch["base"]:
                     patch["tried_llm"] = True
-                elif budget > 0:
+                elif budget > 0 and official(a):
                     from . import llm
 
                     if llm.fill(patch, a, notice, blocks):

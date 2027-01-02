@@ -1,8 +1,9 @@
 """国土交通省の「告示・通達一覧」と「建築基準法等に基づく告示の制定・改正について」から
-告示・通達を取得し、data/notices/ に 1 件 1 ファイルで置く。
+通達を取り込み、官報で未確認の告示を見つける。
 
-一度取り込んだものは取り直さない（--refresh で取り直す）。手で足す告示は data/notices/ に
-同じ形の JSON を置けばよく（"source": {"name": "manual"}）、この処理は上書きしない。
+告示の本文と番号は官報（kanpo.py）と手で足したもの（manual.py）だけを正とするので、新しい告示は
+取り込まず、件名とリンクだけを data/leads.json に置く。この方針の前に取り込んだ告示は「官報と
+未照合」として残してあり、--refresh を付けたときだけ取り直す。
 """
 import argparse
 import hashlib
@@ -16,8 +17,8 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import openpyxl
 
-from . import jp, pdftext
-from .common import CONFIG, NOTICES, PATCHES, fetch, read_json, write_json
+from . import amend, jp, pdftext
+from .common import CONFIG, LEADS, NOTICES, fetch, official, read_json, write_json
 
 MLIT = "https://www.mlit.go.jp"
 
@@ -342,16 +343,22 @@ def from_advice(doc, related, date):
     }
 
 
-def renumber(updates, table):
-    """国土交通省のページで番号が官報と違っている告示を、官報の番号に直す。"""
-    for u in updates:
-        new = table.get(u["id"])
-        if not new:
-            continue
-        for path in [NOTICES / f"{u['id']}.json", *PATCHES.glob(f"{u['id']}--*.json")]:
-            path.unlink(missing_ok=True)
-        u["number"] = re.sub(r"第[^第]+号$", f"第{jp.to_kanji(int(new.rsplit('-', 1)[1]))}号", u["number"])
-        u["id"] = new
+def twin(notices, date, title):
+    """同じ日の同じ題名の告示。国土交通省のページは、番号が官報と違うことがある。"""
+    return next((n for n in notices.values() if n["date"] == date and amend.norm(n["title"]) == amend.norm(title)), None)
+
+
+def lead(entry, before):
+    """国土交通省のページで見つけた、官報で未確認の告示の手がかり。本文は持たない。"""
+    out = {k: entry.get(k) for k in ("id", "title", "number", "date", "enforced_note", "url")}
+    if AMEND.search(entry["title"]):
+        old = before.get(entry["id"])
+        if old and "amends" in old:
+            out["amends"] = old["amends"]
+        else:
+            # どの告示の改正かを知るためだけに読む。
+            out["amends"] = amended_keys(entry["title"], read_body(entry["url"], False)[0], entry["id"]) or keys_by_title(entry["title"])
+    return out
 
 
 def run_job(job):
@@ -368,35 +375,47 @@ def main():
     p.add_argument("--limit", type=int, default=0)
     args = p.parse_args()
     conf = read_json(CONFIG / "notices.json")
+    notices = {p.stem: read_json(p) for p in NOTICES.glob("*.json")}
 
-    def wanted(nid):
-        old = read_json(NOTICES / f"{nid}.json")
-        # 官報から先に取り込んだものは、国土交通省に載ったら置き換える（原本へのリンクと技術的助言が付く）。
-        return old is None or old["source"]["name"] == "kanpo" or (args.refresh and old["source"]["name"] != "manual")
+    def refresh(nid):
+        return args.refresh and not official(notices[nid])
 
-    jobs, seen = [], set()
-    # 改正のページのほうが新しいので、同じ告示があればこちらを採る。
+    jobs, seen, found = [], set(), []
     updates = list(read_updates(fetch(conf["updates_page"]).decode("utf-8")))
-    renumber(updates, conf.get("renumber", {}))
     advice = {}
     for u in updates:
-        if u["id"] not in seen and wanted(u["id"]):
-            jobs.append((from_update, (u,)))
+        same = notices.get(u["id"]) or twin(notices, u["date"], u["title"])
+        if same:
+            u["id"] = same["id"]
+        if u["id"] not in seen:
+            if not same:
+                main_doc = next((d for d in u["docs"] if re.search("条文|案文|新旧|告示", d["label"])), u["docs"][0] if u["docs"] else None)
+                found.append({**u, "url": main_doc["url"] if main_doc else conf["updates_page"]})
+            elif refresh(u["id"]):
+                jobs.append((from_update, (u,)))
         seen.add(u["id"])
         for d in u["docs"] + u["shared"]:
             if re.search("助言|事務連絡|通知", d["label"]):
                 item = advice.setdefault(d["url"], (d, [], u["date"]))
                 item[1].append(u["id"])
+    # 通達は官報に載らず、国土交通省の掲載文が原本なので、そのまま取り込む。
     for doc, related, date in advice.values():
         nid = "t-" + doc["url"].rsplit("/", 1)[-1].split(".")[0]
-        if nid not in seen and wanted(nid):
+        if nid not in seen and (nid not in notices or refresh(nid)):
             jobs.append((from_advice, (doc, related, date)))
         seen.add(nid)
     for e in read_list(fetch(list_url(fetch(conf["list_page"]).decode("utf-8"))), conf):
-        nid, _ = list_entry_id(e)
-        if nid not in seen and wanted(nid):
-            jobs.append((from_list, (e,)))
+        nid, kind = list_entry_id(e)
+        if nid in seen:
+            continue
         seen.add(nid)
+        if nid in notices:
+            if refresh(nid):
+                jobs.append((from_list, (e,)))
+        elif kind == "通達":
+            jobs.append((from_list, (e,)))
+        elif not twin(notices, e["date"], e["title"]):
+            found.append({**e, "id": nid})
     if args.limit:
         jobs = jobs[: args.limit]
     print(f"対象 {len(seen)} 件、取り込むもの {len(jobs)} 件")
@@ -409,6 +428,18 @@ def main():
                 print(f"失敗: {error}", file=sys.stderr)
             else:
                 write_json(NOTICES / f"{record['id']}.json", record)
+    before = {x["id"]: x for x in read_json(LEADS, [])}
+    leads = []
+    for entry in found:
+        try:
+            leads.append(lead(entry, before))
+        except Exception as e:
+            failed += 1
+            print(f"失敗: {type(e).__name__}: {e}（{entry['title']}）", file=sys.stderr)
+            if entry["id"] in before:
+                leads.append(before[entry["id"]])
+    write_json(LEADS, sorted(leads, key=lambda x: (x["date"] or "", x["id"]), reverse=True))
+    print(f"官報で未確認の告示 {len(leads)} 件")
     if failed:
         print(f"{failed} 件を取り込めませんでした（次の実行でやり直す）", file=sys.stderr)
     # 一部の失敗では止めない。全滅なら取得元の様子がおかしいので失敗にする。

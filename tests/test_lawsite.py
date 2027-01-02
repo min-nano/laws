@@ -1,7 +1,9 @@
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 
 from lawsite import amend, fetch_notices, jp, kanpo, llm, manual
-from lawsite.common import CONFIG, read_json, write_json
+from lawsite.common import CONFIG, official, read_json, write_json
 from lawsite.fetch_notices import amended_keys, read_updates, split_header
 from lawsite.refs import Names, basis_of, find_refs
 
@@ -256,15 +258,28 @@ def test_gazette_takes_only_building_notices(gazette):
     assert "途中で切れている" not in report
 
 
-def test_gazette_keeps_mlit_record(gazette):
-    write_json(gazette / "r08-mlit-9999.json", {"id": "r08-mlit-9999", "source": {"name": "mlit-updates"}})
-    assert "すでに収録" in kanpo.run("x.pdf", "20261030h01819")
-    assert read_json(gazette / "r08-mlit-9999.json")["source"]["name"] == "mlit-updates"
+def stored(folder, **change):
+    """国土交通省のページから取り込んであった告示。番号が官報と違う。"""
+    n = {"id": "r08-mlit-9998", "kind": "告示", "number": "令和八年国土交通省告示第九千九百九十八号", "date": "2026-10-30", "title": "試験の建築物を定める件"}
+    n |= {"source": {"name": "mlit-updates"}, "docs": [{"label": "案文", "url": "a"}, {"label": "技術的助言", "url": "b"}]} | change
+    write_json(folder / f"{n['id']}.json", n)
 
 
-def test_gazette_reports_different_number(gazette):
-    write_json(gazette / "r08-mlit-9998.json", {"id": "r08-mlit-9998", "number": "第九千九百九十八号", "date": "2026-10-30", "title": "試験の建築物を定める件", "source": {"name": "mlit-updates"}})
-    assert '"r08-mlit-9998": "r08-mlit-9999"' in kanpo.run("x.pdf", "20261030h01819")
+def test_gazette_replaces_mlit_record(gazette, monkeypatch):
+    monkeypatch.setattr(kanpo, "PATCHES", gazette / "p")
+    write_json(gazette / "p" / "r08-mlit-9998--h12-moc-1.json", {})
+    stored(gazette)
+    assert "番号は官報が正しい" in kanpo.run("x.pdf", "20261030h01819")
+    assert [f.name for f in gazette.rglob("*.json")] == ["r08-mlit-9999.json"]
+    n = read_json(gazette / "r08-mlit-9999.json")
+    assert official(n) and [d["label"] for d in n["docs"]] == ["技術的助言"]
+
+
+@pytest.mark.parametrize("change", [{"source": {"name": "manual"}}, {"history": [{"id": "h13-mlit-1", "date": "2001-01-01"}]}])
+def test_gazette_keeps_manual_and_consolidated_text(gazette, change):
+    stored(gazette, **change)
+    assert "反映しなかった告示" in kanpo.run("x.pdf", "20261030h01819")
+    assert [f.name for f in gazette.glob("*.json")] == ["r08-mlit-9998.json"]
 
 
 def test_gazette_reading_order():
@@ -294,14 +309,33 @@ def test_gazette_enforced_date():
     assert kanpo.enforced_on(p("附則　この告示は、別に定める日から施行する。"), "2026-10-30") is None
 
 
-def test_renumber(monkeypatch, tmp_path):
-    monkeypatch.setattr(fetch_notices, "NOTICES", tmp_path)
-    monkeypatch.setattr(fetch_notices, "PATCHES", tmp_path)
-    (tmp_path / "r08-mlit-1325.json").write_text("{}")
-    u = {"id": "r08-mlit-1325", "number": "令和八年国土交通省告示第千三百二十五号"}
-    fetch_notices.renumber([u], {"r08-mlit-1325": "r08-mlit-1326"})
-    assert u == {"id": "r08-mlit-1326", "number": "令和八年国土交通省告示第千三百二十六号"}
-    assert not list(tmp_path.iterdir())
+PAGE = """建築基準法等に基づく告示の制定・改正の状況
+<p>【令和８年10月30日公布・令和８年11月１日施行】</p>
+<p>○試験の建築物を定める件（令和８年国土交通省告示第9998号）</p><p><a href="/a.pdf">案文</a></p>
+<p>○甲を定める件の一部を改正する件（令和８年国土交通省告示第9997号）</p><p><a href="/b.pdf">新旧対照表</a> <a href="/c.pdf">技術的助言</a></p>
+"""
+
+
+def test_mlit_page_only_leaves_leads(monkeypatch, tmp_path):
+    """官報で取り込んだ告示は番号が違っても手がかりに出さず、新しい告示は本文を取り込まない。"""
+    write_json(tmp_path / "n" / "r08-mlit-9999.json", {"id": "r08-mlit-9999", "title": "試験の建築物を定める件", "date": "2026-10-30", "source": {"name": "kanpo"}})
+    for name, value in {
+        "NOTICES": tmp_path / "n",
+        "LEADS": tmp_path / "leads.json",
+        "fetch": lambda url: PAGE.encode(),
+        "list_url": lambda text: "x",
+        "read_list": lambda data, conf: [],
+        "read_body": lambda url, tables=True: ([{"t": "p", "x": "甲を定める件（平成十二年建設省告示第千号）の一部を次のように改正する。"}], []),
+        "ProcessPoolExecutor": ThreadPoolExecutor,
+    }.items():
+        monkeypatch.setattr(fetch_notices, name, value)
+    monkeypatch.setattr("sys.argv", ["fetch_notices"])
+    assert fetch_notices.main() == 0
+    (x,) = read_json(tmp_path / "leads.json")
+    assert (x["id"], x["amends"]) == ("r08-mlit-9997", ["h12-moc-1000"])
+    kinds = {read_json(f).get("kind") for f in (tmp_path / "n").glob("t-*.json")}
+    assert kinds == {"通達"}
+    assert len(list((tmp_path / "n").iterdir())) == 2
 
 
 def test_transplant_keeps_the_difference_of_the_source():
