@@ -17,7 +17,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import openpyxl
 
 from . import jp, pdftext
-from .common import CONFIG, NOTICES, fetch, read_json, write_json
+from .common import CONFIG, NOTICES, PATCHES, fetch, read_json, write_json
 
 MLIT = "https://www.mlit.go.jp"
 
@@ -342,6 +342,18 @@ def from_advice(doc, related, date):
     }
 
 
+def renumber(updates, table):
+    """国土交通省のページで番号が官報と違っている告示を、官報の番号に直す。"""
+    for u in updates:
+        new = table.get(u["id"])
+        if not new:
+            continue
+        for path in [NOTICES / f"{u['id']}.json", *PATCHES.glob(f"{u['id']}--*.json")]:
+            path.unlink(missing_ok=True)
+        u["number"] = re.sub(r"第[^第]+号$", f"第{jp.to_kanji(int(new.rsplit('-', 1)[1]))}号", u["number"])
+        u["id"] = new
+
+
 def run_job(job):
     func, args = job
     try:
@@ -359,11 +371,13 @@ def main():
 
     def wanted(nid):
         old = read_json(NOTICES / f"{nid}.json")
-        return old is None or (args.refresh and old["source"]["name"] != "manual")
+        # 官報から先に取り込んだものは、国土交通省に載ったら置き換える（原本へのリンクと技術的助言が付く）。
+        return old is None or old["source"]["name"] == "kanpo" or (args.refresh and old["source"]["name"] != "manual")
 
     jobs, seen = [], set()
     # 改正のページのほうが新しいので、同じ告示があればこちらを採る。
     updates = list(read_updates(fetch(conf["updates_page"]).decode("utf-8")))
+    renumber(updates, conf.get("renumber", {}))
     advice = {}
     for u in updates:
         if u["id"] not in seen and wanted(u["id"]):

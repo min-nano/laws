@@ -1,7 +1,7 @@
 import pytest
 
-from lawsite import amend, jp, llm, manual
-from lawsite.common import CONFIG, read_json
+from lawsite import amend, fetch_notices, jp, kanpo, llm, manual
+from lawsite.common import CONFIG, read_json, write_json
 from lawsite.fetch_notices import amended_keys, read_updates, split_header
 from lawsite.refs import Names, basis_of, find_refs
 
@@ -177,6 +177,131 @@ def test_manual_notice():
 def test_manual_notice_refuses_unknown_header():
     with pytest.raises(ValueError):
         manual.parse(MANUAL.replace("制定", "制定日"))
+
+
+class FakePage:
+    """官報のような縦書きのページ。columns は（右から何列目, 上端, 文字, 大きさ）。"""
+
+    width, height, images, page_number = 595, 842, [], 1
+
+    def __init__(self, columns, rules=()):
+        self.chars = []
+        for n, top, text, size in columns:
+            x = 540 - n * 12.6
+            for i, t in enumerate(text):
+                y = top + i * 8
+                if t != "　":
+                    self.chars.append({"text": t, "fontname": "Mincho", "size": size, "x0": x, "x1": x + size, "top": y, "bottom": y + 8})
+        self.edges = [{"orientation": "h", "x0": a, "x1": b, "top": y, "bottom": y} for y, a, b in [(57, 38, 558), (793, 38, 558), *rules]]
+
+    def flush_cache(self):
+        pass
+
+    def find_tables(self, settings=None):
+        return []
+
+
+@pytest.fixture
+def gazette(monkeypatch, tmp_path):
+    """上下 2 段。上の段の左端の告示が、下の段の右端へ続く。"""
+    upper, lower = 62, 430
+    page = FakePage(
+        [
+            (0, upper, "〇環境省告示第一号", 8),
+            (1, upper, "　環境の秘密。", 8),
+            (2, upper, "〇国土交通省告示第九千九百九十九号", 8),
+            (3, upper, "　建築基準法（昭和二十五年法律第二百一号）の規定に基づき、試験の用途に供する建築物を次の", 8),
+            (4, upper, "ように定める。", 8),
+            (5, upper, "　　令和八年十月三十日　　　　　　　　　国土交通大臣　試験　太郎", 8),
+            (6, upper, "　　　試験の建築物を定める件", 8),
+            (7, upper, "第一　試験の建築物は、次に掲げるものとする。", 8),
+            (0, lower, "一　甲", 8),
+            (1, lower, "　　　附　則", 8),
+            (2, lower, "　この告示は、公布の日から施行する。", 8),
+            (4, lower, "　国会事項", 16),
+            (7, lower, "破産者　秘密　花子", 8),
+        ],
+        [(425, 38, 558)],
+    )
+
+    class Pdf:
+        pages = [page]
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    monkeypatch.setattr(kanpo.pdfplumber, "open", lambda path: Pdf())
+    monkeypatch.setattr(kanpo, "NOTICES", tmp_path)
+    monkeypatch.setattr(kanpo.consolidate, "main", lambda argv: 0)
+    return tmp_path
+
+
+def test_gazette_takes_only_building_notices(gazette):
+    report = kanpo.run("x.pdf", "20261030h01819full00010032")
+    (path,) = gazette.glob("*.json")
+    n = read_json(path)
+    assert (n["id"], n["title"], n["date"]) == ("r08-mlit-9999", "試験の建築物を定める件", "2026-10-30")
+    assert [b["x"] for b in n["blocks"]] == [
+        "建築基準法（昭和二十五年法律第二百一号）の規定に基づき、試験の用途に供する建築物を次のように定める。",
+        "第一　試験の建築物は、次に掲げるものとする。",
+        "一　甲",
+        "附　則",
+        "この告示は、公布の日から施行する。",
+    ]
+    assert n["enforced"] == "2026-10-30"
+    assert "秘密" not in report + path.read_text("utf-8")
+    assert "途中で切れている" not in report
+
+
+def test_gazette_keeps_mlit_record(gazette):
+    write_json(gazette / "r08-mlit-9999.json", {"id": "r08-mlit-9999", "source": {"name": "mlit-updates"}})
+    assert "すでに収録" in kanpo.run("x.pdf", "20261030h01819")
+    assert read_json(gazette / "r08-mlit-9999.json")["source"]["name"] == "mlit-updates"
+
+
+def test_gazette_reports_different_number(gazette):
+    write_json(gazette / "r08-mlit-9998.json", {"id": "r08-mlit-9998", "number": "第九千九百九十八号", "date": "2026-10-30", "title": "試験の建築物を定める件", "source": {"name": "mlit-updates"}})
+    assert '"r08-mlit-9998": "r08-mlit-9999"' in kanpo.run("x.pdf", "20261030h01819")
+
+
+def test_gazette_reading_order():
+    # 右側だけが 2 段で、左側は段を通した組み。
+    right = [(n, top, text, 8) for n in range(5) for top, text in ((62, "甲" * 20), (250, "乙" * 20))]
+    page = FakePage([*right, (20, 62, "丙" * 80, 8)], [(241, 350, 558)])
+    chars, edges = kanpo.sideways(page)
+    order = []
+    for u0, u1, v0, v1 in kanpo.regions(chars, edges):
+        order.append({c["text"] for c in chars if u0 <= (c["x0"] + c["x1"]) / 2 < u1 and v0 <= (c["top"] + c["bottom"]) / 2 < v1})
+    assert order == [{"甲"}, {"乙"}, {"丙"}]
+
+
+def test_gazette_error_hides_content(monkeypatch, capsys, tmp_path):
+    def fail(path):
+        raise ValueError("破産者の名前")
+
+    monkeypatch.setattr(kanpo, "read", fail)
+    monkeypatch.setattr("sys.argv", ["kanpo", "20261030h01819.pdf", "--report", str(tmp_path / "r")])
+    assert kanpo.main() == 1
+    assert "破産者" not in capsys.readouterr().err
+
+
+def test_gazette_enforced_date():
+    p = lambda x: [{"t": "p", "x": x}]
+    assert kanpo.enforced_on(p("附　則　この告示は、政令の施行の日（令和八年十一月一日）から施行する。"), "2026-10-30") == "2026-11-01"
+    assert kanpo.enforced_on(p("附則　この告示は、別に定める日から施行する。"), "2026-10-30") is None
+
+
+def test_renumber(monkeypatch, tmp_path):
+    monkeypatch.setattr(fetch_notices, "NOTICES", tmp_path)
+    monkeypatch.setattr(fetch_notices, "PATCHES", tmp_path)
+    (tmp_path / "r08-mlit-1325.json").write_text("{}")
+    u = {"id": "r08-mlit-1325", "number": "令和八年国土交通省告示第千三百二十五号"}
+    fetch_notices.renumber([u], {"r08-mlit-1325": "r08-mlit-1326"})
+    assert u == {"id": "r08-mlit-1326", "number": "令和八年国土交通省告示第千三百二十六号"}
+    assert not list(tmp_path.iterdir())
 
 
 def test_transplant_keeps_the_difference_of_the_source():

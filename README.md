@@ -14,6 +14,7 @@
 | --- | --- | --- |
 | `lawsite.fetch_laws` | e-Gov 法令 API v2 | `data/laws/` |
 | `lawsite.fetch_notices` | 国土交通省「告示・通達一覧」「建築基準法等に基づく告示の制定・改正について」 | `data/notices/` |
+| `lawsite.kanpo` | 手で保存した官報の PDF（登録したときだけ） | `data/notices/` |
 | `lawsite.consolidate` | 改正告示の新旧対照表 | `data/patches/` |
 | `lawsite.build` | 上の 3 つ | `_site/` |
 
@@ -21,12 +22,13 @@
 
 ### 官報を自動で読まない理由
 
-官報発行サイトは、[ご利用に当たって](https://www.kanpo.go.jp/guidance.html)の「禁止事項」で「検索ロボットやクローラによるデータ収集等の官報発行サイトに負荷をかける行為」を挙げ、`robots.txt` でも各号のページ（`/20…`）への自動アクセスを断っています（2027年1月2日に確認）。そのため、告示の改正は国土交通省のページから見つけます。そこに載らない改正は、官報を人が見て [`docs/manual.md`](docs/manual.md) の方法で足します。
+官報発行サイトは、[ご利用に当たって](https://www.kanpo.go.jp/guidance.html)の「禁止事項」で「検索ロボットやクローラによるデータ収集等の官報発行サイトに負荷をかける行為」を挙げ、`robots.txt` でも各号のページ（`/20…`）への自動アクセスを断っています（2027年1月2日に確認）。そのため、告示の改正は国土交通省のページから見つけます。そこに載らない改正は、人が官報を見て PDF を登録するか（[`docs/kanpo.md`](docs/kanpo.md)）、手で足します（[`docs/manual.md`](docs/manual.md)）。
 
 ## 手で直すとき
 
 - 対象の法令を変える: [`config/laws.json`](config/laws.json)
 - 一覧に無い告示を足す、本文を最新のものに差し替える: [`docs/manual.md`](docs/manual.md)
+- 官報の PDF から告示を足す: [`docs/kanpo.md`](docs/kanpo.md)
 - 公開の設定と Claude の認証: [`docs/setup.md`](docs/setup.md)
 
 ## 手元で動かす

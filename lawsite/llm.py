@@ -71,6 +71,8 @@ PROMPT = """日本の告示の現在の本文に、一部改正告示を反映�
 
 def source_text(record):
     """改正告示の原本 →（対照表の並び, 全文）"""
+    if "sections" in record:
+        return record["sections"], "\n".join(record["text"]), []
     data = fetch(record["source"]["url"])
     blocks, figures = pdftext.extract(data, False)
     return compare.sections(data), "\n".join(b["x"] for b in blocks), figures

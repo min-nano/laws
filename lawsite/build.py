@@ -211,6 +211,8 @@ def link_number(site, n):
 
 def source_line(n):
     url = n["source"].get("url")
+    if n["source"]["name"] == "kanpo":  # 号ごとの PDF へは直接リンクせず、どの号かを示す
+        return f'出典: {esc(n["source"]["label"])}（<a href="https://www.kanpo.go.jp/" target="_blank" rel="noopener">官報発行サイト</a>）を加工して作成'
     if not url:
         return ""
     word = {"mlit-list": "国土交通省 告示・通達一覧", "mlit-updates": "国土交通省 告示の制定・改正について"}.get(

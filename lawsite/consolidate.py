@@ -21,6 +21,8 @@ def today():
 
 def load_sections(record):
     """改正告示の原本 →（対照表の並び, 原本の全文のブロック）"""
+    if "sections" in record:  # 官報から取り込んだもの。原本を取りに行かず、記録にある対照表を使う
+        return record["sections"], record.get("full")
     data = fetch(record["source"]["url"])
     if "全部を改正" in record["title"]:
         from .fetch_notices import split_header
@@ -68,12 +70,12 @@ def count_untried(date):
     return n
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--llm", type=int, default=0, metavar="N", help="機械で反映できない改正を、最大 N 件まで Claude に頼む")
     p.add_argument("--retry", action="store_true", help="未反映のものを、機械の処理からやり直す")
     p.add_argument("--count-untried", action="store_true", help="まだ Claude に頼んでいない未反映の件数だけを出す")
-    args = p.parse_args()
+    args = p.parse_args(argv)
     date = today()
     manual.sync()
     if args.count_untried:

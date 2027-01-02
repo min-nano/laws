@@ -18,6 +18,8 @@ MARKER = re.compile(
     rf"^(?:第[{K}]+(?:の[{K}]+)*(?=[　 ])|[{K}]+(?:の[{K}]+)*(?=[　 ])|[イロハニホヘトチリヌルヲワカヨタレソツネナラム](?=[　 ])"
     rf"|[（(][{K}0-9０-９ⅰ-ⅹivx]+[)）]|[⑴-⒇①-⑳]|[0-9０-９]{{1,2}}(?=[　 ])|附\s*則|別表|別記|○|（?略）?$)"
 )
+# 行の頭に来た文中の番号（「(八)の項まで」）。段落の始まりではない。
+INLINE = re.compile(r"[（(][^（()）]{1,3}[）)](?:の|に|及び|又は|並びに|から|まで|、)")
 # 改正の経過の行（「改正　平成二一年　六月　四日国土交通省告示第六一二号」「同　二六年…」）
 HISTORY = re.compile(r"^(?:改正|同|(?:昭和|平成|令和)[一-龥〇]+年)[　 ]")
 PAGE_NO = re.compile(r"^[\-－ー‐–]?\s*[0-9０-９]+\s*(?:/\s*[0-9]+)?\s*[\-－ー‐–]?$")
@@ -271,7 +273,7 @@ class Flow:
         before = round((prev["x0"] - self.left) / self.em) if prev else 0
         new = (
             prev is None
-            or bool(MARKER.match(text))
+            or bool(MARKER.match(text)) and not INLINE.match(text)
             or prev["x1"] < self.right - self.em * 2.2
             or indent > before + 4
             or before > indent + 6
