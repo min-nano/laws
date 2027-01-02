@@ -35,7 +35,7 @@
 - 対象の法令を変える: [`config/laws.json`](config/laws.json)
 - 一覧に無い告示を足す、本文を最新のものに差し替える: [`docs/manual.md`](docs/manual.md)
 - 官報の PDF から告示を足す: [`docs/kanpo.md`](docs/kanpo.md)
-- 公開の設定と Claude の認証: [`docs/setup.md`](docs/setup.md)
+- 公開・PR のプレビュー・Claude の認証の設定: [`docs/setup.md`](docs/setup.md)
 
 ## 手元で動かす
 
