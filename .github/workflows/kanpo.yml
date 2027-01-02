@@ -1,0 +1,124 @@
+# iPhone のショートカットが登録した官報の PDF から、対象の告示だけを取り出して PR にする（docs/kanpo.md）。
+#
+# PDF には個人情報を含む記事もあるので、PDF と全文は、下書きのリリースとこのジョブの中だけに置く。
+# Issue・ログ・Artifact・コミットに出すのは、取り出した告示だけ。
+name: Kanpo
+on:
+  issues:
+    types: [opened, reopened]
+  workflow_dispatch: # 受け取り口（下書きのリリース）を用意し、ショートカットに入れる URL を示す
+permissions: {}
+concurrency:
+  group: kanpo-${{ github.event.issue.number || 'setup' }}
+  cancel-in-progress: false
+jobs:
+  setup:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq 'map(select(.draft and .tag_name == "kanpo-inbox"))[0].id // empty')"
+          if [ -z "$id" ]; then
+            id="$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" -f tag_name=kanpo-inbox -F draft=true \
+              -f name='官報 PDF の受け取り口（公開しないこと）' \
+              -f body='ショートカットが官報の PDF を一時的に置く場所です。下書きのままなら、書き込み権限のある人だけに見えます。公開しないでください。' --jq .id)"
+          fi
+          {
+            echo 'ショートカットの「テキスト」に、次の URL を入れてください。'
+            echo
+            echo '```'
+            echo "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$id/assets?name="
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  import:
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, '官報PDF ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - name: Check the sender and the file name
+        # 公開リポジトリの Issue は誰でも作れるので、書き込み権限のある人のものだけを扱う。
+        id: check
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          SENDER: ${{ github.event.sender.login }}
+        run: |
+          for who in "$AUTHOR" "$SENDER"; do
+            role="$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$who/permission" --jq .permission || true)"
+            case "$role" in admin | write) ;; *) echo "::error::書き込み権限の無い人の Issue です"; exit 1 ;; esac
+          done
+          name="${TITLE#官報PDF }"
+          if ! [[ "$name" =~ ^20[0-9]{6}[a-z][0-9]{5}[0-9a-z]{0,20}\.pdf$ ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -f body='件名からファイル名を読めませんでした。「官報PDF 20261030g00230full00010160.pdf」の形にしてください。' > /dev/null
+            exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download the PDF
+        id: pdf
+        env:
+          NAME: ${{ steps.check.outputs.name }}
+        run: |
+          asset="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -r --arg n "$NAME" '[.[] | select(.draft and .tag_name == "kanpo-inbox") | .assets[] | select(.name == $n and .state == "uploaded")][0].id // empty')"
+          if [ -z "$asset" ]; then echo '::error::PDF が届いていません'; exit 1; fi
+          echo "asset=$asset" >> "$GITHUB_OUTPUT"
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset" -H 'Accept: application/octet-stream' > "$RUNNER_TEMP/$NAME"
+      - name: Extract the notices
+        env:
+          NAME: ${{ steps.check.outputs.name }}
+        run: python -m lawsite.kanpo "$RUNNER_TEMP/$NAME" --report "$RUNNER_TEMP/report.md"
+      - name: Open a pull request
+        env:
+          NAME: ${{ steps.check.outputs.name }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          git add data
+          if ! git diff --cached --quiet; then
+            branch="kanpo/${NAME%.pdf}"
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git switch -c "$branch"
+            git commit -qm "官報から告示を追加（${NAME%.pdf}）"
+            git push --force origin "$branch"
+            url="$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')"
+            if [ -z "$url" ]; then
+              url="$(gh pr create --base "$BASE" --head "$branch" --title "官報から告示を追加（${NAME%.pdf}）" --body-file "$report")" || url=''
+            fi
+            if [ -n "$url" ]; then
+              printf '\n内容を確かめてマージしてください: %s\n' "$url" >> "$report"
+            else
+              printf '\nPR を自動で作れませんでした。[ここから作れます](%s)。\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$branch?expand=1" >> "$report"
+            fi
+          fi
+          gh issue comment "$ISSUE" --body-file "$report"
+          gh issue close "$ISSUE"
+      - name: Delete the PDF
+        env:
+          ASSET: ${{ steps.pdf.outputs.asset }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$ASSET"
+      - name: Report the failure
+        if: failure() && steps.check.outputs.name
+        run: |
+          gh issue comment "$ISSUE" --body "処理できませんでした（[記録]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)）。この Issue を閉じて開き直すと、もう一度試します。"

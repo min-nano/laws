@@ -1,0 +1,56 @@
+{
+ "id": "336AC0000000191",
+ "title": "宅地造成及び特定盛土等規制法",
+ "law_num": "昭和三十六年法律第百九十一号",
+ "abbrev": "宅造法",
+ "updated": "2025-06-01T12:33:08+09:00",
+ "revision_id": "336AC0000000191_20250601_504AC0000000068",
+ "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+ "amended_by_num": "令和四年法律第六十八号",
+ "promulgated": "2022-06-17",
+ "enforced": "2025-06-01",
+ "comment": null,
+ "upcoming": [],
+ "history": [
+  {
+   "revision_id": "336AC0000000191_20250601_504AC0000000068",
+   "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+   "amended_by_num": "令和四年法律第六十八号",
+   "promulgated": "2022-06-17",
+   "enforced": "2025-06-01",
+   "comment": null
+  },
+  {
+   "revision_id": "336AC0000000191_20230526_504AC0000000055",
+   "amended_by": "宅地造成等規制法の一部を改正する法律",
+   "amended_by_num": "令和四年法律第五十五号",
+   "promulgated": "2022-05-27",
+   "enforced": "2023-05-26",
+   "comment": null
+  },
+  {
+   "revision_id": "336AC0000000191_20220617_504AC0000000068",
+   "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+   "amended_by_num": "令和四年法律第六十八号",
+   "promulgated": "2022-06-17",
+   "enforced": "2022-06-17",
+   "comment": null
+  },
+  {
+   "revision_id": "336AC0000000191_20220527_504AC0000000055",
+   "amended_by": "宅地造成等規制法の一部を改正する法律",
+   "amended_by_num": "令和四年法律第五十五号",
+   "promulgated": "2022-05-27",
+   "enforced": "2022-05-27",
+   "comment": null
+  },
+  {
+   "revision_id": "336AC0000000191_20150401_426AC0000000042",
+   "amended_by": "地方自治法の一部を改正する法律",
+   "amended_by_num": "平成二十六年法律第四十二号",
+   "promulgated": "2014-05-30",
+   "enforced": "2015-04-01",
+   "comment": null
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "id": "325AC1000000202",
+ "title": "建築士法",
+ "law_num": "昭和二十五年法律第二百二号",
+ "abbrev": null,
+ "updated": "2026-08-14T13:15:10+09:00",
+ "revision_id": "325AC1000000202_20260731_508AC1000000074",
+ "amended_by": "建築士法の一部を改正する法律",
+ "amended_by_num": "令和八年法律第七十四号",
+ "promulgated": "2026-07-31",
+ "enforced": "2026-07-31",
+ "comment": null,
+ "upcoming": [
+  {
+   "revision_id": "325AC1000000202_20270401_508AC1000000074",
+   "amended_by": "建築士法の一部を改正する法律",
+   "amended_by_num": "令和八年法律第七十四号",
+   "promulgated": "2026-07-31",
+   "enforced": "2027-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20290730_508AC1000000074",
+   "amended_by": "建築士法の一部を改正する法律",
+   "amended_by_num": "令和八年法律第七十四号",
+   "promulgated": "2026-07-31",
+   "enforced": "2029-07-30",
+   "comment": "公布の日から起算して三年を超えない範囲内において政令で定める日"
+  }
+ ],
+ "history": [
+  {
+   "revision_id": "325AC1000000202_20260731_508AC1000000074",
+   "amended_by": "建築士法の一部を改正する法律",
+   "amended_by_num": "令和八年法律第七十四号",
+   "promulgated": "2026-07-31",
+   "enforced": "2026-07-31",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20250601_504AC0000000068",
+   "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+   "amended_by_num": "令和四年法律第六十八号",
+   "promulgated": "2022-06-17",
+   "enforced": "2025-06-01",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20250401_504AC0000000069",
+   "amended_by": "脱炭素社会の実現に資するための建築物のエネルギー消費性能の向上に関する法律等の一部を改正する法律",
+   "amended_by_num": "令和四年法律第六十九号",
+   "promulgated": "2022-06-17",
+   "enforced": "2025-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20240401_504AC0000000069",
+   "amended_by": "脱炭素社会の実現に資するための建築物のエネルギー消費性能の向上に関する法律等の一部を改正する法律",
+   "amended_by_num": "令和四年法律第六十九号",
+   "promulgated": "2022-06-17",
+   "enforced": "2024-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20220617_504AC0000000069",
+   "amended_by": "脱炭素社会の実現に資するための建築物のエネルギー消費性能の向上に関する法律等の一部を改正する法律",
+   "amended_by_num": "令和四年法律第六十九号",
+   "promulgated": "2022-06-17",
+   "enforced": "2022-06-17",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20220617_504AC0000000068",
+   "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+   "amended_by_num": "令和四年法律第六十八号",
+   "promulgated": "2022-06-17",
+   "enforced": "2022-06-17",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20210901_503AC0000000037",
+   "amended_by": "デジタル社会の形成を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和三年法律第三十七号",
+   "promulgated": "2021-05-19",
+   "enforced": "2021-09-01",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20210826_503AC0000000044",
+   "amended_by": "地域の自主性及び自立性を高めるための改革の推進を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和三年法律第四十四号",
+   "promulgated": "2021-05-26",
+   "enforced": "2021-08-26",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20210526_503AC0000000044",
+   "amended_by": "地域の自主性及び自立性を高めるための改革の推進を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和三年法律第四十四号",
+   "promulgated": "2021-05-26",
+   "enforced": "2021-05-26",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20210519_503AC0000000037",
+   "amended_by": "デジタル社会の形成を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和三年法律第三十七号",
+   "promulgated": "2021-05-19",
+   "enforced": "2021-05-19",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20200301_430AC1000000093",
+   "amended_by": "建築士法の一部を改正する法律",
+   "amended_by_num": "平成三十年法律第九十三号",
+   "promulgated": "2018-12-14",
+   "enforced": "2020-03-01",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20191201_501AC0000000037",
+   "amended_by": "成年被後見人等の権利の制限に係る措置の適正化等を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和元年法律第三十七号",
+   "promulgated": "2019-06-14",
+   "enforced": "2019-12-01",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20190914_501AC0000000037",
+   "amended_by": "成年被後見人等の権利の制限に係る措置の適正化等を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和元年法律第三十七号",
+   "promulgated": "2019-06-14",
+   "enforced": "2019-09-14",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20190614_501AC0000000037",
+   "amended_by": "成年被後見人等の権利の制限に係る措置の適正化等を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和元年法律第三十七号",
+   "promulgated": "2019-06-14",
+   "enforced": "2019-06-14",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20190607_501AC0000000026",
+   "amended_by": "地域の自主性及び自立性を高めるための改革の推進を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和元年法律第二十六号",
+   "promulgated": "2019-06-07",
+   "enforced": "2019-06-07",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20190401_429AC0000000041",
+   "amended_by": "学校教育法の一部を改正する法律",
+   "amended_by_num": "平成二十九年法律第四十一号",
+   "promulgated": "2017-05-31",
+   "enforced": "2019-04-01",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20170531_429AC0000000041",
+   "amended_by": "学校教育法の一部を改正する法律",
+   "amended_by_num": "平成二十九年法律第四十一号",
+   "promulgated": "2017-05-31",
+   "enforced": "2017-05-31",
+   "comment": null
+  },
+  {
+   "revision_id": "325AC1000000202_20160401_426AC0000000069",
+   "amended_by": "行政不服審査法の施行に伴う関係法律の整備等に関する法律",
+   "amended_by_num": "平成二十六年法律第六十九号",
+   "promulgated": "2014-06-13",
+   "enforced": "2016-04-01",
+   "comment": null
+  }
+ ]
+}

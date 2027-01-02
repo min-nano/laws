@@ -1,0 +1,113 @@
+{
+ "id": "333AC0000000079",
+ "title": "下水道法",
+ "law_num": "昭和三十三年法律第七十九号",
+ "abbrev": null,
+ "updated": "2026-08-17T00:01:08+09:00",
+ "revision_id": "333AC0000000079_20260817_508AC0000000065",
+ "amended_by": "下水道法等の一部を改正する法律",
+ "amended_by_num": "令和八年法律第六十五号",
+ "promulgated": "2026-07-23",
+ "enforced": "2026-08-17",
+ "comment": null,
+ "upcoming": [
+  {
+   "revision_id": "333AC0000000079_20270112_508AC0000000065",
+   "amended_by": "下水道法等の一部を改正する法律",
+   "amended_by_num": "令和八年法律第六十五号",
+   "promulgated": "2026-07-23",
+   "enforced": "2027-01-12",
+   "comment": null
+  }
+ ],
+ "history": [
+  {
+   "revision_id": "333AC0000000079_20260817_508AC0000000065",
+   "amended_by": "下水道法等の一部を改正する法律",
+   "amended_by_num": "令和八年法律第六十五号",
+   "promulgated": "2026-07-23",
+   "enforced": "2026-08-17",
+   "comment": null
+  },
+  {
+   "revision_id": "333AC0000000079_20260723_508AC0000000065",
+   "amended_by": "下水道法等の一部を改正する法律",
+   "amended_by_num": "令和八年法律第六十五号",
+   "promulgated": "2026-07-23",
+   "enforced": "2026-07-23",
+   "comment": null
+  },
+  {
+   "revision_id": "333AC0000000079_20260701_508AC0000000022",
+   "amended_by": "環境省設置法の一部を改正する法律",
+   "amended_by_num": "令和八年法律第二十二号",
+   "promulgated": "2026-05-22",
+   "enforced": "2026-07-01",
+   "comment": null
+  },
+  {
+   "revision_id": "333AC0000000079_20250601_504AC0000000068",
+   "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+   "amended_by_num": "令和四年法律第六十八号",
+   "promulgated": "2022-06-17",
+   "enforced": "2025-06-01",
+   "comment": null
+  },
+  {
+   "revision_id": "333AC0000000079_20220820_504AC0000000044",
+   "amended_by": "地域の自主性及び自立性を高めるための改革の推進を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和四年法律第四十四号",
+   "promulgated": "2022-05-20",
+   "enforced": "2022-08-20",
+   "comment": null
+  },
+  {
+   "revision_id": "333AC0000000079_20220617_504AC0000000068",
+   "amended_by": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+   "amended_by_num": "令和四年法律第六十八号",
+   "promulgated": "2022-06-17",
+   "enforced": "2022-06-17",
+   "comment": null
+  },
+  {
+   "revision_id": "333AC0000000079_20220520_504AC0000000044",
+   "amended_by": "地域の自主性及び自立性を高めるための改革の推進を図るための関係法律の整備に関する法律",
+   "amended_by_num": "令和四年法律第四十四号",
+   "promulgated": "2022-05-20",
+   "enforced": "2022-05-20",
+   "comment": null
+  },
+  {
+   "revision_id": "333AC0000000079_20211101_503AC0000000031",
+   "amended_by": "特定都市河川浸水被害対策法等の一部を改正する法律",
+   "amended_by_num": "令和三年法律第三十一号",
+   "promulgated": "2021-05-10",
+   "enforced": "2021-11-01",
+   "comment": null
+  },
+  {
+   "revision_id": "333AC0000000079_20210715_503AC0000000031",
+   "amended_by": "特定都市河川浸水被害対策法等の一部を改正する法律",
+   "amended_by_num": "令和三年法律第三十一号",
+   "promulgated": "2021-05-10",
+   "enforced": "2021-07-15",
+   "comment": null
+  },
+  {
+   "revision_id": "333AC0000000079_20210510_503AC0000000031",
+   "amended_by": "特定都市河川浸水被害対策法等の一部を改正する法律",
+   "amended_by_num": "令和三年法律第三十一号",
+   "promulgated": "2021-05-10",
+   "enforced": "2021-05-10",
+   "comment": null
+  },
+  {
+   "revision_id": "333AC0000000079_20160401_426AC0000000069",
+   "amended_by": "行政不服審査法の施行に伴う関係法律の整備等に関する法律",
+   "amended_by_num": "平成二十六年法律第六十九号",
+   "promulgated": "2014-06-13",
+   "enforced": "2016-04-01",
+   "comment": null
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+# 毎日、法令と告示を取り直して main に記録し、サイトを公開する。
+# main への push では、取り直さずに公開だけを行う。
+name: Update and deploy
+on:
+  schedule:
+    - cron: '17 21 * * *' # 日本時間 6:17
+  workflow_dispatch:
+    inputs:
+      llm_max:
+        description: Claude に頼む改正の最大件数（空なら既定）
+        default: ''
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      id-token: write # Claude API の WIF に使う GitHub の OIDC トークン
+    outputs:
+      failed: ${{ steps.fetch.outputs.failed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch laws and notices
+        # 取得元の 1 つが止まっていても、ほかは進める。失敗は最後のジョブで知らせる。
+        id: fetch
+        run: |
+          failed=''
+          python -m lawsite.fetch_laws || failed="$failed fetch_laws"
+          python -m lawsite.fetch_notices || failed="$failed fetch_notices"
+          python -m lawsite.consolidate || failed="$failed consolidate"
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+      - name: Check whether Claude is needed
+        # 機械で反映できなかった改正が残っていて、認証が設定されているときだけ使う。
+        id: claude
+        env:
+          RULE: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MAX: ${{ inputs.llm_max || vars.LLM_MAX || '5' }}
+        run: |
+          left="$(python -m lawsite.consolidate --count-untried)"
+          echo "まだ Claude に頼んでいない改正: $left 件"
+          if [ "$left" -gt 0 ] && [ "$MAX" -gt 0 ] && [ -n "$RULE$TOKEN" ]; then
+            echo "max=$MAX" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.claude.outputs.max
+        with:
+          node-version: '24'
+      - name: Ask Claude about the amendments rules could not apply
+        if: steps.claude.outputs.max
+        continue-on-error: true
+        env:
+          # WIF。ID であって秘密ではない。ANTHROPIC_API_KEY は置かないこと（WIF より優先される）。
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          # API のクレジットが足りないときだけ使う（無くてもよい）。
+          CLAUDE_FALLBACK_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MAX: ${{ steps.claude.outputs.max }}
+        run: |
+          export AGENT_SDK_DIR="$RUNNER_TEMP/agent-sdk"
+          mkdir -p "$AGENT_SDK_DIR"
+          (cd "$AGENT_SDK_DIR" && npm init -y > /dev/null &&
+            npm install --no-audit --no-fund --ignore-scripts @anthropic-ai/claude-agent-sdk@0.3.310)
+          python -m lawsite.consolidate --llm "$MAX"
+      - name: Commit the changes
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo '変更はありません'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          {
+            echo "法令・告示のデータを更新（$(TZ=Asia/Tokyo date +%Y-%m-%d)）"
+            echo
+            git diff --cached --name-only | sed -n '1,50p'
+          } | git commit -F -
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+  deploy:
+    needs: update
+    # push のとき update は飛ばされる。更新に失敗しても、いまの main を公開し直す
+    # （施行日が来た改正の表示は、データが変わらなくても日付で変わるため）。
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m lawsite.build
+      - name: Build the full-text index
+        run: python -m pagefind --site _site
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  report:
+    # 取得の失敗を、ワークフローの失敗（メールの通知）にして知らせる。
+    needs: [update, deploy]
+    if: ${{ !cancelled() && needs.update.outputs.failed }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          FAILED: ${{ needs.update.outputs.failed }}
+        run: |
+          echo "::error::取得に失敗した処理:$FAILED（ほかの処理とサイトの公開は済んでいます）"
+          exit 1

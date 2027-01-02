@@ -1,0 +1,32 @@
+{
+ "id": "332AC0000000106",
+ "title": "駐車場法",
+ "law_num": "昭和三十二年法律第百六号",
+ "abbrev": null,
+ "updated": "2021-06-18T02:34:48+09:00",
+ "revision_id": "332AC0000000106_20170615_429AC0000000026",
+ "amended_by": "都市緑地法等の一部を改正する法律",
+ "amended_by_num": "平成二十九年法律第二十六号",
+ "promulgated": "2017-05-12",
+ "enforced": "2017-06-15",
+ "comment": null,
+ "upcoming": [],
+ "history": [
+  {
+   "revision_id": "332AC0000000106_20170615_429AC0000000026",
+   "amended_by": "都市緑地法等の一部を改正する法律",
+   "amended_by_num": "平成二十九年法律第二十六号",
+   "promulgated": "2017-05-12",
+   "enforced": "2017-06-15",
+   "comment": null
+  },
+  {
+   "revision_id": "332AC0000000106_20120401_423AC0000000105",
+   "amended_by": null,
+   "amended_by_num": "平成二十三年法律第百五号",
+   "promulgated": "2011-08-30",
+   "enforced": "2012-04-01",
+   "comment": null
+  }
+ ]
+}
