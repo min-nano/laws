@@ -25,7 +25,7 @@ PR ごとに、マージ後の画面を確かめられる URL を作ります。
 
    | 設定 | 値 |
    | --- | --- |
-   | 名前 | `laws-preview`（`wrangler.jsonc` の `name` と同じにする） |
+   | 名前 | `laws`（`wrangler.jsonc` の `name` と同じにする） |
    | Build command | `pip install -r requirements.txt && python -m lawsite.build && python -m pagefind --site _site` |
    | Deploy command | `npx wrangler deploy`（既定のまま） |
    | Preview command | `npx wrangler preview`（既定のまま） |
