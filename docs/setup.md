@@ -37,7 +37,7 @@ PR ごとに、マージ後の画面を確かめられる URL を作ります。
 
 つないだ後に push したブランチだけがビルドされます。前からある PR は、次に push したときにプレビューができます。
 
-この後は、`main` 以外のブランチに push するたびにプレビューができ、PR に URL がコメントされます。URL を知っていれば誰でも見られますが、検索結果に出さない指定（`X-Robots-Tag: noindex`）を Cloudflare が付けます。コメントに **No Preview URL** と出たら、Worker の **Domains** タブの **Worker URL** で **Preview** を有効にします。
+この後は、`main` 以外のブランチに push するたびにプレビューができ、PR に URL がコメントされます。URL を知っていれば誰でも見られますが、検索結果に出さない指定（`X-Robots-Tag: noindex`）を Cloudflare が付けます。URL には Cloudflare のアカウントのサブドメインが入り、公開の PR に出ます。Workers & Pages の一覧画面で変えられますが、アカウント内のすべての Worker の URL が変わります。コメントに **No Preview URL** と出たら、Worker の **Domains** タブの **Worker URL** で **Preview** を有効にします。
 
 無料枠は、ビルドが月 3,000 分、ファイルが 20,000 個（1 つ 25 MiB）、プレビューが 100 個（超えると古いものから消える）までです（2027年1月に確認）。サイトは約 1,300 ファイルで、手元でのビルドは 1 分もかかりません。
 
