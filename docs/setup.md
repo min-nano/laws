@@ -15,29 +15,29 @@
 
 更新のワークフローは `main` に直接 push します。`main` を保護するときは、GitHub Actions からの push を通してください。
 
-## PR のプレビュー（Cloudflare Pages）
+## PR のプレビュー（Cloudflare Workers）
 
-PR ごとに、マージ後の画面を確かめられる URL を作ります。公開は GitHub Pages のままで、Cloudflare に独自ドメインは付けません。Cloudflare のダッシュボードだけで設定でき、GitHub に登録するトークンは要りません。
+PR ごとに、マージ後の画面を確かめられる URL を作ります。公開は GitHub Pages のままです。Cloudflare のダッシュボードで GitHub のリポジトリをつなぐだけで、GitHub に登録するトークンは要りません。Worker の設定は [`wrangler.jsonc`](../wrangler.jsonc) にあります。
 
-1. [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) を開き、**Create application** を押します。画面のいちばん下にある Pages へのリンク（**Get started** または **Continue to Pages**）から、**Import an existing Git repository** を選びます。上に出る Workers の画面では作りません。
-2. GitHub を選び、Cloudflare の GitHub App を `min-nano` に入れます。**Only select repositories** で `laws` だけを選びます（組織の所有者の権限が要ります）。
-3. `laws` を選んで **Begin setup** を押し、次のとおり入力して **Save and Deploy** を押します。
+1. [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) → **Create application** → **GitHub** を選びます。
+2. 求められたら GitHub で認証し、Cloudflare の GitHub App を `min-nano` に入れます（組織の所有者の権限が要ります）。**Only select repositories** で `laws` だけを選びます。
+3. 一覧から `laws` を選び、次のとおり入力して **Save and Deploy** を押します。
 
-   | 欄 | 値 |
+   | 設定 | 値 |
    | --- | --- |
-   | Project name | `laws-preview` |
-   | Production branch | `main` |
-   | Framework preset | None |
-   | Build command | `python -m lawsite.build && python -m pagefind --site _site` |
-   | Build output directory | `_site` |
-   | Root directory、Environment variables | 空のまま |
+   | 名前 | `laws-preview`（`wrangler.jsonc` の `name` と同じにする） |
+   | Build command | `pip install -r requirements.txt && python -m lawsite.build && python -m pagefind --site _site` |
+   | Deploy command | `npx wrangler deploy`（既定のまま） |
+   | Preview command | `npx wrangler preview`（既定のまま） |
+   | そのほか | 既定のまま |
 
-   `requirements.txt` は自動で入ります。Python は既定の 3.13 で動きます。最初のデプロイは `main` が対象なので、`main` にサイトのプログラムが入る前は失敗します。そのまま進めて構いません。
-4. プロジェクトの Settings → Build → **Branch control** で、**Enable automatic production branch deployments** を外して保存します。Preview branch は既定の **All non-Production branches** のままにします。
+4. 作った Worker の Settings → Build → **Branch control** で、本番のブランチが `main`、**Enable Preview Builds** が有効になっていることを確かめます。
 
-この後は、ブランチに push するたびにプレビューができ、PR に URL が付きます（フォークからの PR には付きません）。URL を知っていれば誰でも見られますが、検索結果には出ないようにしてあります。
+`main` にサイトのプログラムが入る前は、最初のビルドが失敗します。入った後は `main` でもビルドが動きますが、`workers_dev` を `false` にしてあるので、公開の URL はできません。Cloudflare が設定を足す PR を作ったときは、マージせずに閉じてください。
 
-無料枠は、ビルドが月 500 回、ファイルが 20,000 個（1 つ 25 MiB）までです（2027年1月に確認）。サイトは約 1,300 ファイルです。
+この後は、`main` 以外のブランチに push するたびにプレビューができ、PR に URL がコメントされます。URL を知っていれば誰でも見られますが、検索結果に出さない指定（`X-Robots-Tag: noindex`）を Cloudflare が付けます。コメントに **No Preview URL** と出たら、Worker の **Domains** タブの **Worker URL** で **Preview** を有効にします。
+
+無料枠は、ビルドが月 3,000 分、ファイルが 20,000 個（1 つ 25 MiB）、プレビューが 100 個（超えると古いものから消える）までです（2027年1月に確認）。サイトは約 1,300 ファイルで、手元でのビルドは 1 分もかかりません。
 
 ## Claude の認証（無くても動きます）
 

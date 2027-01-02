@@ -1,0 +1,11 @@
+// PR のプレビューを Cloudflare Workers に出すための設定（docs/setup.md）。公開は GitHub Pages で行う。
+{
+  "name": "laws-preview",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./_site", "not_found_handling": "404-page" },
+  // main の内容は GitHub Pages で公開するので、Cloudflare 側の本番の URL は作らない。
+  "workers_dev": false,
+  // プレビューの URL には、検索結果に出さない指定（X-Robots-Tag: noindex）を Cloudflare が付ける。
+  "preview_urls": true,
+  "previews": {}
+}

@@ -2,7 +2,6 @@
 import argparse
 import html
 import json
-import os
 import re
 import shutil
 import sys
@@ -482,9 +481,6 @@ def main():
     write(SITE / "404.html", page("/", "ページが見つかりません", '<h1>ページが見つかりません</h1><p><a href="/">最初のページへ</a></p>', search=False))
     write(SITE / "CNAME", DOMAIN + "\n")
     write(SITE / ".nojekyll", "")
-    if os.environ.get("CF_PAGES"):
-        # Cloudflare Pages は PR のプレビューにだけ使う。本番と同じ内容なので、検索結果に出さない。
-        write(SITE / "_headers", "/*\n  X-Robots-Tag: noindex\n")
     jobs = [(law_page, i) for i in _site.meta] + [(notice_page, i) for i in _site.notices]
     total = [0, 0]
     with ProcessPoolExecutor(args.jobs, initializer=_init) as pool:
