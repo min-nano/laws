@@ -1,8 +1,0 @@
-{
- "amend": "r02-mlit-511",
- "target": "h12-moc-1442",
- "base": "25de8c0566e4",
- "method": null,
- "ops": [],
- "reason": "全部改正の本文の始まりが分からない"
-}

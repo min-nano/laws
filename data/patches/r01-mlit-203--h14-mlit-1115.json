@@ -1,8 +1,0 @@
-{
- "amend": "r01-mlit-203",
- "target": "h14-mlit-1115",
- "base": "6a208e9dfc4d",
- "method": null,
- "ops": [],
- "reason": "削る段落が本文に見つからない: ト～ヌ　（略）"
-}

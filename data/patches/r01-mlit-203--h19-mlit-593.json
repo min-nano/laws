@@ -1,8 +1,0 @@
-{
- "amend": "r01-mlit-203",
- "target": "h19-mlit-593",
- "base": "a98b8317aa95",
- "method": null,
- "ops": [],
- "reason": "段落の中が略されている: (一)　日本工業規格Ｇ三　（略）"
-}

@@ -340,17 +340,31 @@ SYMBOL_FONT = {c: "" for c in range(0xE000, 0xF900)} | {
 }
 
 
+def table_rows(block, link):
+    """表の行。spans（[行, 列, 行数, 列数]）は、重なる欄がすべて空のときだけ結合する。"""
+    rows = block["rows"]
+    joined, hidden = {}, set()
+    for r, c, height, width in block.get("spans", []):
+        under = {(a, b) for a in range(r, r + height) for b in range(c, c + width)} - {(r, c)}
+        if all(a < len(rows) and b < len(rows[a]) and not rows[a][b] for a, b in under):
+            joined[r, c] = (f' rowspan="{height}"' if height > 1 else "") + (f' colspan="{width}"' if width > 1 else "")
+            hidden |= under
+    return "".join(
+        "<tr>" + "".join(f'<td{joined.get((a, b), "")}>{"<br>".join(map(link, x.splitlines()))}</td>' for b, x in enumerate(r) if (a, b) not in hidden) + "</tr>"
+        for a, r in enumerate(rows)
+    )
+
+
 def notice_html(blocks, link):
     """告示・通達のブロック → HTML。"""
     out = []
     plain, link = link, lambda text: plain(text.translate(SYMBOL_FONT))
     for b in blocks:
         if b["t"] == "table":
-            rows = "".join("<tr>" + "".join(f"<td>{link(c)}</td>" for c in r) + "</tr>" for r in b["rows"])
-            out.append(f'<div class="tbl"><table>{rows}</table></div>')
+            out.append(f'<div class="tbl"><table>{table_rows(b, link)}</table></div>')
             continue
         x, i = b["x"], b.get("i", 0)
-        cls = " mod" if b.get("by") else ""
+        cls = (" mod" if b.get("by") else "") + (" gap" if b.get("gap") else "")
         if re.fullmatch(r"附[　 ]*則.{0,60}|別[表記図紙添].{0,12}", x) or re.match(r"第[一二三四五六七八九十]+[　 ]", x) and len(x) < 40:
             out.append(f'<h3 id="b{len(out)}" class="nh{cls}">{link(x)}</h3>')
         elif i >= 15:

@@ -2,8 +2,7 @@
 通達を取り込み、官報で未確認の告示を見つける。
 
 告示の本文と番号は官報（kanpo.py）と手で足したもの（manual.py）だけを正とするので、新しい告示は
-取り込まず、件名とリンクだけを data/leads.json に置く。この方針の前に取り込んだ告示は「官報と
-未照合」として残してあり、--refresh を付けたときだけ取り直す。
+取り込まず、件名とリンクだけを data/leads.json に置く。
 """
 import argparse
 import hashlib
@@ -18,7 +17,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import openpyxl
 
 from . import amend, jp, pdftext
-from .common import CONFIG, LEADS, NOTICES, fetch, official, read_json, write_json
+from .common import CONFIG, LEADS, NOTICES, fetch, read_json, write_json
 
 MLIT = "https://www.mlit.go.jp"
 
@@ -252,19 +251,13 @@ def keys_by_title(title):
 
 
 def from_list(e):
-    nid, kind = list_entry_id(e)
     blocks, figures = read_body(e["url"])
     body, history = split_header(blocks)
-    number = e["number"]
-    if kind == "告示":
-        m = jp.NOTICE_RE.search(number)
-        era, year = jp.era_of(e["date"])
-        number = jp.notice_num(era, year, m["org"], jp.to_int(m["num"]))
     return {
-        "id": nid,
-        "kind": kind,
+        "id": list_entry_id(e)[0],
+        "kind": "通達",
         "title": e["title"],
-        "number": number,
+        "number": e["number"],
         "date": e["date"],
         "org": e["org"],
         "source": {"name": "mlit-list", "url": e["url"]},
@@ -272,34 +265,6 @@ def from_list(e):
         "figure_pages": figures,
         "blocks": body,
     }
-
-
-def from_update(u):
-    main = next((d for d in u["docs"] if re.search("条文|案文|新旧|告示", d["label"])), u["docs"][0] if u["docs"] else None)
-    amending = bool(AMEND.search(u["title"]))
-    blocks, figures = read_body(main["url"], not amending) if main else ([], [])
-    out = {
-        "id": u["id"],
-        "kind": "告示",
-        "title": u["title"],
-        "number": u["number"],
-        "date": u["date"],
-        "enforced": u["enforced"],
-        "enforced_note": u["enforced_note"],
-        "org": u["org"],
-        "source": {"name": "mlit-updates", "url": main["url"] if main else MLIT, "label": main["label"] if main else ""},
-        "docs": u["docs"] + [d for d in u["shared"] if d not in u["docs"]],
-        "history": [],
-        "figure_pages": figures,
-    }
-    if amending:
-        # 改正告示は、どの告示を改めるかだけを持つ（中身は反映の処理が原本を読む）。
-        # 原本が画像で読めないものは、人が読んで設定に書いた対象を使う。
-        out["amends"] = read_json(CONFIG / "notices.json").get("amends", {}).get(u["id"]) or amended_keys(u["title"], blocks, u["id"]) or keys_by_title(u["title"])
-        out["blocks"] = []
-    else:
-        out["blocks"] = split_header(blocks)[0]
-    return out
 
 
 def advice_title(texts):
@@ -378,7 +343,7 @@ def main():
     notices = {p.stem: read_json(p) for p in NOTICES.glob("*.json")}
 
     def refresh(nid):
-        return args.refresh and not official(notices[nid])
+        return args.refresh and notices[nid]["kind"] == "通達"
 
     jobs, seen, found = [], set(), []
     updates = list(read_updates(fetch(conf["updates_page"]).decode("utf-8")))
@@ -391,8 +356,6 @@ def main():
             if not same:
                 main_doc = next((d for d in u["docs"] if re.search("条文|案文|新旧|告示", d["label"])), u["docs"][0] if u["docs"] else None)
                 found.append({**u, "url": main_doc["url"] if main_doc else conf["updates_page"]})
-            elif refresh(u["id"]):
-                jobs.append((from_update, (u,)))
         seen.add(u["id"])
         for d in u["docs"] + u["shared"]:
             if re.search("助言|事務連絡|通知", d["label"]):
@@ -406,16 +369,15 @@ def main():
         seen.add(nid)
     for e in read_list(fetch(list_url(fetch(conf["list_page"]).decode("utf-8"))), conf):
         nid, kind = list_entry_id(e)
-        if nid in seen:
+        # 一覧の告示は古いものだけで、新しい改正を知る役に立たない。
+        if nid in seen or kind == "告示":
             continue
         seen.add(nid)
         if nid in notices:
             if refresh(nid):
                 jobs.append((from_list, (e,)))
-        elif kind == "通達":
+        else:
             jobs.append((from_list, (e,)))
-        elif not twin(notices, e["date"], e["title"]):
-            found.append({**e, "id": nid})
     if args.limit:
         jobs = jobs[: args.limit]
     print(f"対象 {len(seen)} 件、取り込むもの {len(jobs)} 件")

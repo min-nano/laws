@@ -1,8 +1,0 @@
-{
- "amend": "h30-mlit-516",
- "target": "h12-moc-1411",
- "base": "f6d726424ea8",
- "method": null,
- "ops": [],
- "reason": "新旧対照表に表・図・囲みが含まれる"
-}

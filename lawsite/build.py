@@ -97,9 +97,9 @@ def repeals(notices):
     return out
 
 
-def unverified(n):
-    """国土交通省のサイトから取り込んだまま、官報と照合していない告示。"""
-    return n["kind"] == "告示" and not official(n)
+def shown(n):
+    """載せるもの。告示は、官報から取り込んだものと手で足したものだけ。"""
+    return n["kind"] != "告示" or official(n)
 
 
 class Site:
@@ -111,14 +111,8 @@ class Site:
         self.names = Names(self.groups)
         self.meta = {law["id"]: read_json(LAWS / law["id"] / "meta.json") for _, law in law_entries()}
         self.meta = {k: v for k, v in self.meta.items() if v}
-        self.notices = {p.stem: read_json(p) for p in sorted(NOTICES.glob("*.json"))}
-        self.amending = amend.amendments()
-        self.hidden = 0
-        if not read_json(CONFIG / "notices.json")["show_unverified"]:
-            keep = {i: n for i, n in self.notices.items() if not unverified(n)}
-            self.hidden = len(self.notices) - len(keep)
-            self.notices = keep
-            self.amending = {t: [a for a in items if a["id"] in keep] for t, items in self.amending.items()}
+        self.notices = {p.stem: n for p in sorted(NOTICES.glob("*.json")) if shown(n := read_json(p))}
+        self.amending = {t: [a for a in items if a["id"] in self.notices] for t, items in amend.amendments().items()}
         # 国土交通省のページで見つけた、官報で未確認の告示（件名とリンクだけ）。
         known = {(n["date"], amend.norm(n["title"])) for n in self.notices.values()}
         self.leads = [x for x in read_json(LEADS, []) if x["id"] not in self.notices and (x["date"], amend.norm(x["title"])) not in known]
@@ -229,11 +223,10 @@ def lead_item(x):
 
 
 def checked(n):
-    """官報で確かめたかどうかの印。通達には付けない。"""
+    """告示の入手のしかたの印。通達には付けない。"""
     if n["kind"] != "告示":
         return ""
-    name = n["source"]["name"]
-    return ' <em class="st-pending">官報と未照合</em>' if unverified(n) else f' <em>{"官報" if name == "kanpo" else "手動で追加"}</em>'
+    return f' <em>{"官報" if n["source"]["name"] == "kanpo" else "手動で追加"}</em>'
 
 
 def source_line(n):
@@ -246,6 +239,11 @@ def source_line(n):
     return f'<a href="{esc(url)}" target="_blank" rel="noopener">{word}</a>'
 
 
+def reflected(n, x):
+    """手がかりの改正が、もう本文に入っているか。"""
+    return x["id"] in {h["id"] for h in n.get("history", [])} or (x["date"] or "") <= max(n.get("as_of") or "", n["date"] or "")
+
+
 def notice_page(site, nid):
     n = site.notices[nid]
     root = "../../"
@@ -255,10 +253,6 @@ def notice_page(site, nid):
     states = site.states.get(nid, [])
     pending = [s for s in states if s["status"] == "pending"]
     applied = [s for s in states if s["status"] == "applied"]
-    if unverified(n):
-        head.append('<div class="note"><b>官報と未照合です。</b>国土交通省のサイトに載っている資料から作ったもので、番号や内容が官報と違うことがあります。</div>')
-    elif any(unverified(site.notices[s["id"]]) for s in applied):
-        head.append('<div class="note"><b>官報と未照合の改正を含みます。</b>国土交通省のサイトに載っている資料から反映した改正があります。「改正の経過」で確かめられます。</div>')
     if nid in site.repealed:
         head.append(f'<div class="note bad"><b>廃止された告示です。</b>廃止した告示: {link_to(site, root, site.repealed[nid])}</div>')
     if (n.get("enforced") or "") > site.today:
@@ -268,13 +262,18 @@ def notice_page(site, nid):
         head.append(
             f'<div class="note bad"><b>この本文は最新ではありません。</b>次の改正（{len(pending)}件）が本文に反映されていないため、改正告示の原本と合わせて読んでください。<ul>{items}</ul></div>'
         )
-    leads = [x for x in site.leads if nid in x.get("amends", [])]
+    leads = [x for x in site.leads if nid in x.get("amends", []) and not reflected(n, x)]
     if leads:
         head.append(
             f'<div class="note bad"><b>官報で未確認の改正があります。</b>国土交通省のページに次の改正が載っています。官報で確かめるまで、この本文には反映しません。<ul>{"".join(f"<li>{lead_item(x)}</li>" for x in leads)}</ul></div>'
         )
     if applied:
         head.append('<div class="note"><b>改正を自動で反映した本文です。</b>左に線のある段落が、反映で変わった箇所です。正確な内容は改正告示の原本で確かめてください。</div>')
+    gaps = sum(bool(b.get("gap")) or b["t"] == "table" and "未収録〕" in str(b["rows"]) for b in n["blocks"])
+    if gaps:
+        head.append(f'<div class="note bad"><b>収録していない図や数式があります（{gaps}か所）。</b>本文の中に「未収録」と示しています。</div>')
+    if n.get("transcribed"):
+        head.append('<div class="note">表と数式の一部は、画像から書き起こしたものです。分数や根号は「／」「√」で書いています。業務で使うときは、官報などで確かめてください。</div>')
     if n.get("figure_pages"):
         head.append(f'<div class="note">原本の{"・".join(map(str, n["figure_pages"][:12]))}ページ目に図または数式の画像があり、この本文には含まれていません。{source_line(n)}</div>')
     if n["source"]["name"] == "mlit-list" and not n["source"]["url"].endswith(".pdf"):
@@ -370,8 +369,6 @@ def notices_page(site):
             flags.append("改正告示")
         if any(s["status"] == "pending" for s in site.states.get(n["id"], [])):
             flags.append("未反映の改正あり")
-        if unverified(n):
-            flags.append("官報と未照合")
         tags = "".join(f"<em>{f}</em>" for f in flags)
         rows.append(
             f'<li data-k="{n["kind"]}" data-a="{int("amends" in n)}" data-x="{int(n["id"] in site.repealed)}"><a href="../notice/{n["id"]}/">{esc(n["title"])}</a>{tags}<small>{esc(n["number"])}　{jp.wareki(n["date"])}</small></li>'
@@ -396,8 +393,7 @@ def updates_page(site):
             events.append((r["enforced"] or "9999-12-31", "施行前", f'<a href="../law/{m["id"]}/">{esc(m["title"])}</a><small>{esc(r["amended_by"] or "")}による改正{("（" + esc(r["comment"]) + "）") if r["comment"] else ""}</small>'))
     for n in site.notices.values():
         if n["date"] and n["date"] >= "2018":
-            mark = "　官報と未照合" if unverified(n) else ""
-            events.append((n["date"], n["kind"], f'<a href="../notice/{n["id"]}/">{esc(n["title"])}</a><small>{esc(n["number"])}{mark}</small>'))
+            events.append((n["date"], n["kind"], f'<a href="../notice/{n["id"]}/">{esc(n["title"])}</a><small>{esc(n["number"])}</small>'))
     out, seen = [], None
     for date, kind, text in sorted(events, key=lambda e: e[0], reverse=True)[:400]:
         month = "施行日未定" if date.startswith("9999") else f"{jp.wareki(date).split('月')[0]}月"
@@ -413,15 +409,11 @@ ONLINE = "2025-04-01"  # 官報発行サイトで全号を読めるようにな�
 
 def waiting(site):
     """官報の登録を待っているもの。"""
-    out = ""
-    if site.leads:
-        items = "".join(f"<li>{lead_item(x)}</li>" for x in site.leads)
-        out += f'<div class="note bad"><b>官報で未確認の告示（{len(site.leads)}件）</b>国土交通省のページで見つけたものです。官報で確かめるまで、このサイトの本文には反映しません。<ul>{items}</ul></div>'
-    old = sorted((n for n in site.notices.values() if unverified(n) and (n["date"] or "") >= ONLINE), key=lambda n: (n["date"], n["id"]), reverse=True)
-    if old:
-        items = "".join(f'<li>{link_to(site, "../", n["id"])} {jp.wareki(n["date"])}</li>' for n in old)
-        out += f'<details class="note"><summary>国土交通省の資料から収録し、官報と未照合の告示のうち、官報発行サイトで確かめられるもの（{len(old)}件）</summary><ul>{items}</ul></details>'
-    return out
+    found = [x for x in site.leads if (x["date"] or "") >= ONLINE and not (x.get("amends") and all(t in site.notices and reflected(site.notices[t], x) for t in x["amends"]))]
+    if not found:
+        return ""
+    items = "".join(f"<li>{lead_item(x)}</li>" for x in found)
+    return f'<details class="note"><summary>官報で未確認の告示（{len(found)}件）</summary><p>国土交通省のページで見つけたものです。官報で確かめるまで、このサイトの本文には反映しません。</p><ul>{items}</ul></details>'
 
 
 def number_of_key(nid):
@@ -433,13 +425,9 @@ def number_of_key(nid):
 
 
 def missing_notices(site):
-    """改正告示はあるのに、本文が公式の一覧に無い告示。"""
-    out = {}
-    for n in site.notices.values():
-        for t in n.get("amends", []):
-            if t not in site.notices:
-                out.setdefault(t, []).append(n)
-    return dict(sorted(out.items(), key=lambda e: ("shr".index(e[0][0]), e[0])))
+    """改正されたことは分かっているのに、本文を収録していない告示。"""
+    found = {t for n in [*site.notices.values(), *site.leads] for t in n.get("amends", []) if t not in site.notices}
+    return sorted(found, key=lambda t: ("shr".index(t[0]), t))
 
 
 def about_page(site):
@@ -448,11 +436,7 @@ def about_page(site):
     live = sum(n["kind"] == "告示" and "amends" not in n and i not in site.repealed for i, n in site.notices.items())
     body = body.replace("{laws}", str(len(site.meta))).replace("{notices}", str(live)).replace("{pending}", str(pending))
     missing = missing_notices(site)
-    body = body.replace("{missing_count}", str(len(missing))).replace(
-        "{missing}", "".join(f"<li>{esc(number_of_key(t))}<small>（改正: {'、'.join(link_number(site, a) for a in items)}）</small></li>" for t, items in missing.items())
-    )
-    notes = [n for n in site.notices.values() if n["kind"] == "告示"]
-    body = body.replace("{unverified}", str(sum(map(unverified, notes)))).replace("{verified}", str(sum(not unverified(n) for n in notes)))
+    body = body.replace("{missing_count}", str(len(missing))).replace("{missing}", "".join(f"<li>{esc(number_of_key(t))}</li>" for t in missing))
     body = body.replace("{date}", jp.wareki(site.today))
     write(SITE / "about" / "index.html", page("../", "このサイトについて", body, search=False))
 

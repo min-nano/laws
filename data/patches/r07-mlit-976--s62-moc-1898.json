@@ -1,8 +1,0 @@
-{
- "amend": "r07-mlit-976",
- "target": "s62-moc-1898",
- "base": "e568a217d9bd",
- "method": null,
- "ops": [],
- "reason": "削る段落が本文に見つからない: 五・六　（略）"
-}

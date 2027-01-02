@@ -1,8 +1,0 @@
-{
- "amend": "r07-mlit-157",
- "target": "r06-mlit-284",
- "base": "1a4ae75f59c5",
- "method": null,
- "ops": [],
- "reason": "新旧対照表に表・図・囲みが含まれる"
-}

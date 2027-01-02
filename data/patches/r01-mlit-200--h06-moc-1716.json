@@ -1,8 +1,0 @@
-{
- "amend": "r01-mlit-200",
- "target": "h06-moc-1716",
- "base": "0ccaea13e9e3",
- "method": null,
- "ops": [],
- "reason": "改正前の段落が本文に見つからない: 防火壁の設置を要しない畜舎等の基準を定める件"
-}

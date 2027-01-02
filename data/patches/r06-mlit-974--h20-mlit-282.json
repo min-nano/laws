@@ -1,8 +1,0 @@
-{
- "amend": "r06-mlit-974",
- "target": "h20-mlit-282",
- "base": "bbd5bc67a51d",
- "method": null,
- "ops": [],
- "reason": "対照表が大きすぎる"
-}

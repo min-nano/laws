@@ -387,3 +387,32 @@ def test_llm_edit_found_in_source_is_accepted():
 def test_llm_edit_not_in_source_is_refused(edit):
     with pytest.raises(amend.CannotApply):
         llm.verify([edit], BASE, SOURCE)
+
+
+def test_table_cells_join_only_over_empty_cells():
+    from lawsite.render import notice_html
+
+    block = {"t": "table", "rows": [["甲", "", "乙"], ["", "", "丙\n丁"]], "spans": [[0, 0, 2, 2], [0, 2, 2, 1]]}
+    html = notice_html([block, {"t": "p", "x": "〔図は未収録〕", "i": 1, "gap": True}], lambda t: t)
+    assert '<td rowspan="2" colspan="2">甲</td><td>乙</td>' in html
+    assert "<tr><td>丙<br>丁</td></tr>" in html  # 空でない欄には重ねない
+    assert '<p class="l1 gap">' in html
+
+
+def test_only_gazette_and_manual_notices_are_shown():
+    from lawsite import build
+
+    def notice(kind, source):
+        return {"kind": kind, "source": {"name": source}}
+
+    assert [build.shown(notice("告示", s)) for s in ("kanpo", "manual", "mlit-list", "mlit-updates")] == [True, True, False, False]
+    assert build.shown(notice("通達", "mlit-list"))
+
+
+def test_lead_is_dropped_once_reflected():
+    from lawsite.build import reflected
+
+    n = {"date": "2000-05-31", "as_of": "2025-03-27", "history": [{"id": "r08-mlit-1", "date": "2026-05-29"}]}
+    assert reflected(n, {"id": "r01-mlit-203", "date": "2019-06-25"})
+    assert reflected(n, {"id": "r08-mlit-1", "date": "2026-05-29"})
+    assert not reflected(n, {"id": "r08-mlit-2", "date": "2026-06-01"})

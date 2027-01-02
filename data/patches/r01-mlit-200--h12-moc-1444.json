@@ -1,8 +1,0 @@
-{
- "amend": "r01-mlit-200",
- "target": "h12-moc-1444",
- "base": "cae467eb9ad4",
- "method": null,
- "ops": [],
- "reason": "加える段落が途中で切れている: つ"
-}

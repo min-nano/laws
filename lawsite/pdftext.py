@@ -195,6 +195,15 @@ def table_rows(table, chars, vertical, width):
     return [[r[i] for i in keep] for r in grid]
 
 
+def drop_ruby(chars):
+    """ふりがな（本文の半分以下の大きさのひらがな）を除く。残すと別の行になって段落が切れる。"""
+    sizes = Counter(round(c["size"], 1) for c in chars if not c["text"].isspace())
+    if not sizes:
+        return chars
+    em = sizes.most_common(1)[0][0]
+    return [c for c in chars if not (c["size"] <= em * 0.55 and re.match("[ぁ-ん]", c["text"]))]
+
+
 def extract(data, tables_too=True):
     """PDF（bytes）→（ブロックの並び, 図や数式の画像があるページ番号）
 
@@ -206,7 +215,7 @@ def extract(data, tables_too=True):
         pages = []
         sizes = Counter()
         for page in pdf.pages:
-            chars = page.chars
+            chars = drop_ruby(page.chars)
             vertical = is_vertical(chars)
             if vertical:
                 chars = join_upright(drop_page_number(chars, page.height))

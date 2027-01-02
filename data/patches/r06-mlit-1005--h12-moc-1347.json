@@ -1,8 +1,0 @@
-{
- "amend": "r06-mlit-1005",
- "target": "h12-moc-1347",
- "base": "9c988478b47e",
- "method": null,
- "ops": [],
- "reason": "削る段落が本文に見つからない: 一～三　（略）"
-}
