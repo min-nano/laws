@@ -250,7 +250,6 @@ def notice_page(site, nid):
     n = site.notices[nid]
     root = "../../"
     text = "\n".join([n["title"]] + [b["x"] for b in n["blocks"] if b["t"] == "p"])
-    year = jp.era_of(n["date"]) if n["date"] else None
     link = Linker(root, site.names, site.names.abbreviations(text), known=site.notices.keys() - {nid}, year=None, anchors=site.anchors)
     head = [f'<h1>{esc(n["title"])}</h1><p class="sub">{esc(n["number"])}　{jp.wareki(n["date"])}</p>']
     states = site.states.get(nid, [])
@@ -334,7 +333,6 @@ def change_item(site, root, s):
 
 
 def history_label(h):
-    era, y = jp.era_of(h["date"])
     org = {"moc": "建設省", "mlit": "国土交通省"}.get(h["id"].split("-")[1], "")
     return f'{jp.wareki(h["date"])} {org}告示第{h["id"].rsplit("-", 1)[-1]}号'
 

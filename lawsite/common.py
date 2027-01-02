@@ -1,5 +1,6 @@
 """各処理で共有する小物（パス・HTTP・JSON の読み書き）。"""
 import hashlib
+import itertools
 import json
 import os
 import time
@@ -31,7 +32,7 @@ def fetch(url, *, retries=3, timeout=90):
 
 
 def _fetch(url, retries, timeout):
-    for attempt in range(retries):
+    for attempt in itertools.count():
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=timeout) as res:
